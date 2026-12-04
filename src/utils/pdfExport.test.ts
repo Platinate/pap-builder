@@ -38,6 +38,10 @@ describe("pdfExport", () => {
           affectsResolve: false,
           source: "super",
           rank: 8,
+          modifiers: [
+            { name: "Subtle", kind: "pro", cost: 2, costMode: "flat" },
+            { name: "Item", kind: "con", cost: -1, costMode: "flat" },
+          ],
         },
       ],
       perks: [
@@ -84,7 +88,9 @@ describe("pdfExport", () => {
     expect(form.getTextField("ACA").getText()).toBe("3d");
     expect(form.getTextField("Edge").getText()).toBe("11");
     expect(form.getTextField("Health").getText()).toBe("6");
-    expect(form.getTextField("Power1").getText()).toBe("Vol 8d");
+    expect(form.getTextField("Power1").getText()).toBe(
+      "Vol 8d (+Subtil, -Objet)",
+    );
     expect(form.getTextField("Source1").getText()).toBe("Super");
     expect(form.getTextField("Perk1").getText()).toBe("Contacts (Police)");
     expect(form.getTextField("Flaw1").getText()).toBe("Ennemi (Dr. Ombre)");

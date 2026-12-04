@@ -82,12 +82,41 @@ export function clampHeroTraitsToLimit(hero: IHero, limit: number): ClampResult 
 }
 
 export function calculatePowerCost(power: Partial<IPower>): number {
-  const cost = Number(power.cost ?? 0);
+  const baseCost = Number(power.cost ?? 0);
+  const modifiers = power.modifiers ?? [];
+
+  const flatModTotal = modifiers
+    .filter((mod) => mod.costMode !== "per_rank_reduction")
+    .reduce((sum, mod) => sum + Number(mod.cost ?? 0), 0);
+
   if (power.costType === "flat") {
-    return cost;
+    if (baseCost === 0 && modifiers.length === 0) {
+      return 0;
+    }
+    return Math.max(1, baseCost + flatModTotal);
   }
+
   const rank = Number(power.rank ?? 0);
-  return cost * rank;
+  if (rank <= 0) {
+    return 0;
+  }
+
+  let effectiveCostPerRank = baseCost;
+  const perRankReductions = modifiers.filter(
+    (mod) => mod.costMode === "per_rank_reduction",
+  ).length;
+
+  for (let i = 0; i < perRankReductions; i++) {
+    if (effectiveCostPerRank > 1) {
+      effectiveCostPerRank -= 1;
+    } else if (effectiveCostPerRank === 1) {
+      effectiveCostPerRank = 0.5;
+    }
+  }
+
+  const rawTotal = effectiveCostPerRank * rank + flatModTotal;
+  const minCost = rank * 0.5;
+  return Math.max(minCost, rawTotal);
 }
 
 export function calculateBudgetSpent(hero: Partial<IHero>): number {

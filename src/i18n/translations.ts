@@ -53,6 +53,13 @@ export interface TranslationDictionary {
     purchasedRankLabel: string;
     rankHelper: (max: number, cap: number) => string;
     flatCostText: (cost: number) => string;
+    prosAndConsLabel: string;
+    addModifierLabel: string;
+    addModifierButton: string;
+    modifierCostLabel: string;
+    proTag: string;
+    conTag: string;
+    perRankReductionTag: string;
   };
   perks: {
     searchLabel: string;
@@ -188,6 +195,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       purchasedRankLabel: "Purchased Rank",
       rankHelper: (max, cap) => `Max: ${max}d (cap ${cap}d)`,
       flatCostText: (cost) => `Flat-cost power (${cost} HP)`,
+      prosAndConsLabel: "Pros & Cons",
+      addModifierLabel: "Add a Pro or Con",
+      addModifierButton: "Add",
+      modifierCostLabel: "Cost",
+      proTag: "PRO",
+      conTag: "CON",
+      perRankReductionTag: "-1/rank",
     },
     perks: {
       searchLabel: "Search & select a Perk",
@@ -327,6 +341,13 @@ export const translations: Record<Locale, TranslationDictionary> = {
       purchasedRankLabel: "Rang acheté",
       rankHelper: (max, cap) => `Max : ${max}d (limite ${cap}d)`,
       flatCostText: (cost) => `Pouvoir à coût fixe (${cost} PH)`,
+      prosAndConsLabel: "Atouts & Handicaps",
+      addModifierLabel: "Ajouter un Atout ou Handicap",
+      addModifierButton: "Ajouter",
+      modifierCostLabel: "Coût",
+      proTag: "ATOUT",
+      conTag: "HANDICAP",
+      perRankReductionTag: "-1/rang",
     },
     perks: {
       searchLabel: "Rechercher et choisir un Avantage",

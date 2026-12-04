@@ -93,10 +93,19 @@ export async function fillHeroSheetPdf(
   powers.forEach((power, index) => {
     const slot = index + 1;
     const localizedName = getLocalizedName("powers", power.name, locale);
+    const modText =
+      power.modifiers && power.modifiers.length > 0
+        ? ` (${power.modifiers
+            .map(
+              (m) =>
+                `${m.kind === "pro" ? "+" : "-"}${getLocalizedName("prosCons", m.name, locale)}`,
+            )
+            .join(", ")})`
+        : "";
     const powerLabel =
       power.costType === "flat"
-        ? localizedName
-        : `${localizedName} ${getEffectivePowerRank(power, hero)}d`;
+        ? `${localizedName}${modText}`
+        : `${localizedName} ${getEffectivePowerRank(power, hero)}d${modText}`;
     setTextSafe(form, `Power${slot}`, powerLabel);
     setTextSafe(form, `Source${slot}`, t.sources[power.source] ?? power.source);
   });

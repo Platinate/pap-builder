@@ -3,6 +3,7 @@ import { DEFAULT_HERO, IHero } from "../models/hero";
 import {
   calculateBudgetSpent,
   calculateDerivedStats,
+  calculatePowerCost,
   clampHeroTraitsToLimit,
   clampRank,
 } from "./heroCalculations";
@@ -176,5 +177,69 @@ describe("heroCalculations", () => {
     expect(stats.resolve).toBe(0);
     expect(stats.heroPointsSpent).toBe(0);
     expect(stats.heroPointsRemaining).toBe(75);
+  });
+
+  test("calculatePowerCost applies flat Pros/Cons, Overkill/Weak per-rank reduction, and PPUE minimum floor", () => {
+    // Blast 8d (1/rank) + Penetrating (+4) + Item (-1) = 8 + 3 = 11 HP
+    expect(
+      calculatePowerCost({
+        cost: 1,
+        costType: "per_rank",
+        rank: 8,
+        modifiers: [
+          { name: "Penetrating", kind: "pro", cost: 4, costMode: "flat" },
+          { name: "Item", kind: "con", cost: -1, costMode: "flat" },
+        ],
+      }),
+    ).toBe(11);
+
+    // Blast 6d (1/rank) + Weak (reduces 1/rank -> 0.5/rank) = 3 HP
+    expect(
+      calculatePowerCost({
+        cost: 1,
+        costType: "per_rank",
+        rank: 6,
+        modifiers: [
+          { name: "Weak", kind: "con", cost: -1, costMode: "per_rank_reduction" },
+        ],
+      }),
+    ).toBe(3);
+
+    // Mind Control 6d (2/rank) + Overkill (reduces 2/rank -> 1/rank) = 6 HP
+    expect(
+      calculatePowerCost({
+        cost: 2,
+        costType: "per_rank",
+        rank: 6,
+        modifiers: [
+          { name: "Overkill", kind: "con", cost: -1, costMode: "per_rank_reduction" },
+        ],
+      }),
+    ).toBe(6);
+
+    // Minimum floor: Blast 4d (4 HP) + Burnout (-4) + Costly (-4) -> min 0.5/rank = 2 HP
+    expect(
+      calculatePowerCost({
+        cost: 1,
+        costType: "per_rank",
+        rank: 4,
+        modifiers: [
+          { name: "Burnout", kind: "con", cost: -4, costMode: "flat" },
+          { name: "Costly", kind: "con", cost: -4, costMode: "flat" },
+        ],
+      }),
+    ).toBe(2);
+
+    // Flat power minimum floor: Communications (3 HP) + Burnout (-4) -> min 1 HP
+    expect(
+      calculatePowerCost({
+        cost: 3,
+        costType: "flat",
+        rank: 0,
+        modifiers: [
+          { name: "Burnout", kind: "con", cost: -4, costMode: "flat" },
+        ],
+      }),
+    ).toBe(1);
   });
 });

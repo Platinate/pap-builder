@@ -212,14 +212,22 @@ export default function SummaryPanel() {
                   power?.name ?? "",
                   locale,
                 );
+                const modSuffix =
+                  power?.modifiers && power.modifiers.length > 0
+                    ? ` [${power.modifiers
+                        .map((m) =>
+                          `${m.kind === "pro" ? "+" : "-"}${getLocalizedName("prosCons", m.name, locale)}`,
+                        )
+                        .join(", ")}]`
+                    : "";
                 return (
                   <Chip
                     key={`${power?.name}-${idx}`}
                     size="small"
                     label={
                       power?.costType === "flat"
-                        ? `${powerName} (${calculatePowerCost(power)} ${t.hpShort})`
-                        : `${powerName} ${getEffectivePowerRank(power ?? {}, values)}d (${calculatePowerCost(power ?? {})} ${t.hpShort})`
+                        ? `${powerName}${modSuffix} (${calculatePowerCost(power)} ${t.hpShort})`
+                        : `${powerName} ${getEffectivePowerRank(power ?? {}, values)}d${modSuffix} (${calculatePowerCost(power ?? {})} ${t.hpShort})`
                     }
                   />
                 );

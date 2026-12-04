@@ -28,6 +28,7 @@ import {
   getEffectivePowerRank,
   getMaxPurchasedPowerRank,
 } from "../../utils/heroCalculations";
+import PowerModifiersEditor from "./PowerModifiersEditor";
 
 const ALL_POWERS = powersData as IPowerDefinition[];
 
@@ -61,6 +62,7 @@ const PowersStep: React.FC = () => {
       ...selectedPower,
       source: "super" as PowerSource,
       rank: initialRank,
+      modifiers: [],
     });
     setSelectedPower(null);
   };
@@ -247,6 +249,11 @@ const PowersStep: React.FC = () => {
                       </Typography>
                     )}
                   </Stack>
+
+                  <PowerModifiersEditor
+                    powerIndex={index}
+                    powerCostType={currentPower.costType}
+                  />
                 </CardContent>
               </Card>
             );

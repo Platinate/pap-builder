@@ -2,10 +2,12 @@ import powers from "./powers.json";
 import perks from "./perks.json";
 import flaws from "./flaws.json";
 import motivations from "./motivations.json";
+import prosCons from "./prosCons.json";
 import powersFr from "./fr/powers.fr.json";
 import perksFr from "./fr/perks.fr.json";
 import flawsFr from "./fr/flaws.fr.json";
 import motivationsFr from "./fr/motivations.fr.json";
+import prosConsFr from "./fr/prosCons.fr.json";
 import { ABILITY_KEYS } from "../constants";
 
 type TranslationMap = Record<string, { name: string; description: string }>;
@@ -81,5 +83,6 @@ describe("PPUE reference JSON datasets", () => {
     expectFullFrenchCoverage(perks, perksFr as TranslationMap);
     expectFullFrenchCoverage(flaws, flawsFr as TranslationMap);
     expectFullFrenchCoverage(motivations, motivationsFr as TranslationMap);
+    expectFullFrenchCoverage(prosCons, prosConsFr as TranslationMap);
   });
 });
