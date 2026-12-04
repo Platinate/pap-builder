@@ -1,6 +1,6 @@
 {
   "name": "pap-builder",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "homepage": "https://platinate.github.io/pap-builder",
   "private": true,
   "dependencies": {
