@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import {
+  Alert,
   Box,
   Button,
   Paper,
@@ -9,10 +10,16 @@ import {
   Stepper,
   Typography,
 } from "@mui/material";
+import { useFormContext } from "react-hook-form";
+import heroSheetPdfUrl from "../../assets/Prowlers_&_Paragons_Ultimate_Edition_Hero_Sheet_FR.pdf";
+import AppContext from "../../contexts/AppContext";
 import { useTranslation } from "../../i18n/useTranslation";
+import IHero from "../../models/hero";
+import { downloadHeroSheetPdf } from "../../utils/pdfExport";
 import LanguageSwitcher from "../atoms/LanguageSwitcher";
 import AbilityStep from "../molecules/AbilityStep";
 import BudgetSelector from "../molecules/BudgetSelector";
+import FinalizationStep from "../molecules/FinalizationStep";
 import FlawsStep from "../molecules/FlawsStep";
 import GearsStep from "../molecules/GearsStep";
 import MotivationsStep from "../molecules/MotivationsStep";
@@ -28,14 +35,40 @@ export const WIZARD_STEP_KEYS = [
   "flaws",
   "motivations",
   "gears",
+  "finalization",
 ] as const;
 
 export default function MultiStepForm() {
   const [activeStep, setActiveStep] = useState(0);
-  const { t } = useTranslation();
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const { state } = useContext(AppContext);
+  const { t, locale } = useTranslation();
+  const { getValues } = useFormContext<IHero>();
 
-  const handleNext = () =>
-    setActiveStep((prev) => Math.min(prev + 1, WIZARD_STEP_KEYS.length - 1));
+  const isLastStep = activeStep === WIZARD_STEP_KEYS.length - 1;
+
+  const handleNext = async () => {
+    if (!isLastStep) {
+      setActiveStep((prev) => prev + 1);
+      return;
+    }
+
+    setExportError(null);
+    setIsExporting(true);
+    try {
+      await downloadHeroSheetPdf(
+        heroSheetPdfUrl,
+        getValues(),
+        state.budget,
+        locale,
+      );
+    } catch {
+      setExportError(t.pdfError);
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   const handleBack = () => setActiveStep((prev) => Math.max(prev - 1, 0));
 
@@ -55,6 +88,8 @@ export default function MultiStepForm() {
         return <MotivationsStep />;
       case 6:
         return <GearsStep />;
+      case 7:
+        return <FinalizationStep />;
       default:
         return null;
     }
@@ -103,6 +138,16 @@ export default function MultiStepForm() {
 
       <Box sx={{ flex: 1 }}>{renderStep()}</Box>
 
+      {exportError && (
+        <Alert
+          severity="error"
+          onClose={() => setExportError(null)}
+          sx={{ mt: 2 }}
+        >
+          {exportError}
+        </Alert>
+      )}
+
       <Box
         sx={{
           mt: 4,
@@ -117,9 +162,13 @@ export default function MultiStepForm() {
         <Button
           variant="contained"
           onClick={handleNext}
-          disabled={activeStep === WIZARD_STEP_KEYS.length - 1}
+          disabled={isExporting}
         >
-          {activeStep === WIZARD_STEP_KEYS.length - 1 ? t.complete : t.next}
+          {isLastStep
+            ? isExporting
+              ? t.generatingPdf
+              : t.complete
+            : t.next}
         </Button>
       </Box>
     </Paper>

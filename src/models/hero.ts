@@ -47,6 +47,7 @@ export interface IHero {
   details: string;
   connections: string;
   origin: string;
+  quote: string;
 }
 
 export const DEFAULT_HERO: IHero = {
@@ -85,6 +86,7 @@ export const DEFAULT_HERO: IHero = {
   details: "",
   connections: "",
   origin: "",
+  quote: "",
 };
 
 export default IHero;

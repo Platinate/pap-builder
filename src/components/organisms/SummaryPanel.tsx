@@ -48,7 +48,7 @@ export default function SummaryPanel() {
         sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}
       >
         <Typography variant="h5" fontWeight={700}>
-          {t.heroSummary}
+          {values.alias || values.name || t.heroSummary}
         </Typography>
         <Chip
           label={`${t.budgets[state.budget.name] ?? state.budget.name} (${t.cap} ${state.budget.limit}d)`}
@@ -56,6 +56,30 @@ export default function SummaryPanel() {
           variant="outlined"
         />
       </Stack>
+
+      {(values.alias && values.name) || values.team || values.quote ? (
+        <Box sx={{ mb: 1.5 }}>
+          {(values.alias && values.name) || values.team ? (
+            <Typography variant="body2" color="text.secondary">
+              {[
+                values.alias && values.name ? values.name : null,
+                values.team ? values.team : null,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
+            </Typography>
+          ) : null}
+          {values.quote ? (
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ fontStyle: "italic", mt: 0.5 }}
+            >
+              “{values.quote}”
+            </Typography>
+          ) : null}
+        </Box>
+      ) : null}
 
       <Typography
         variant="h6"

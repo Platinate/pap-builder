@@ -17,6 +17,8 @@ export interface TranslationDictionary {
   back: string;
   next: string;
   complete: string;
+  generatingPdf: string;
+  pdfError: string;
   remove: string;
   none: string;
   notSelected: string;
@@ -33,6 +35,7 @@ export interface TranslationDictionary {
     flaws: string;
     motivations: string;
     gears: string;
+    finalization: string;
   };
   budgets: Record<string, string>;
   abilities: Record<AbilityKey, string>;
@@ -79,6 +82,15 @@ export interface TranslationDictionary {
     empty: string;
     mundane: string;
   };
+  finalization: {
+    nameLabel: string;
+    aliasLabel: string;
+    teamLabel: string;
+    originLabel: string;
+    descriptionLabel: string;
+    connectionsLabel: string;
+    quoteLabel: string;
+  };
   summary: {
     powers: string;
     perks: string;
@@ -105,7 +117,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
     trimmedNotice: (limit, fields) => `Trimmed to ${limit}d cap: ${fields}.`,
     back: "Back",
     next: "Next",
-    complete: "Complete",
+    complete: "Finish & Download PDF",
+    generatingPdf: "Generating PDF...",
+    pdfError: "Unable to generate the PDF sheet. Please try again.",
     remove: "Remove",
     none: "None",
     notSelected: "Not selected",
@@ -122,6 +136,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       flaws: "Flaws",
       motivations: "Motivations",
       gears: "Gears",
+      finalization: "Finalization",
     },
     budgets: {
       "Street Level": "Street Level",
@@ -206,6 +221,15 @@ export const translations: Record<Locale, TranslationDictionary> = {
         "No gear added yet. Mundane gear costs 0 HP; custom gear or gadgets can specify a Hero Point cost.",
       mundane: "Mundane",
     },
+    finalization: {
+      nameLabel: "Civilian Name",
+      aliasLabel: "Hero Alias",
+      teamLabel: "Team",
+      originLabel: "Origin",
+      descriptionLabel: "Description",
+      connectionsLabel: "Connections",
+      quoteLabel: "Quote",
+    },
     summary: {
       powers: "Powers",
       perks: "Perks",
@@ -231,7 +255,9 @@ export const translations: Record<Locale, TranslationDictionary> = {
       `Ajusté à la limite de ${limit}d : ${fields}.`,
     back: "Précédent",
     next: "Suivant",
-    complete: "Terminer",
+    complete: "Terminer et télécharger le PDF",
+    generatingPdf: "Génération du PDF...",
+    pdfError: "Impossible de générer la fiche PDF. Veuillez réessayer.",
     remove: "Retirer",
     none: "Aucun",
     notSelected: "Non sélectionné",
@@ -248,6 +274,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
       flaws: "Défauts",
       motivations: "Motivations",
       gears: "Équipement",
+      finalization: "Finalisation",
     },
     budgets: {
       "Street Level": "Niveau Urbain",
@@ -332,6 +359,15 @@ export const translations: Record<Locale, TranslationDictionary> = {
       empty:
         "Aucun équipement ajouté. L'équipement courant coûte 0 PH ; les gadgets spéciaux peuvent indiquer un coût en Points de Héros.",
       mundane: "Courant",
+    },
+    finalization: {
+      nameLabel: "Nom civil",
+      aliasLabel: "Nom de héros (Alias)",
+      teamLabel: "Équipe",
+      originLabel: "Origine",
+      descriptionLabel: "Description",
+      connectionsLabel: "Relations / Connexions",
+      quoteLabel: "Citation",
     },
     summary: {
       powers: "Pouvoirs",

@@ -32,6 +32,7 @@ test("renders PAP Character Builder with all 7 wizard steps and derived stats", 
     "Flaws",
     "Motivations",
     "Gears",
+    "Finalization",
   ]) {
     expect(
       screen.getByRole("tab", { name: new RegExp(step, "i") }),
@@ -55,4 +56,5 @@ test("switches UI language between English and French", () => {
   expect(screen.getByText("DÉTERMINATION")).toBeInTheDocument();
   expect(screen.getByRole("tab", { name: /Pouvoirs/i })).toBeInTheDocument();
   expect(screen.getByRole("tab", { name: /Équipement/i })).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: /Finalisation/i })).toBeInTheDocument();
 });
