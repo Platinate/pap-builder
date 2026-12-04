@@ -132,7 +132,7 @@ export interface TranslationDictionary {
 
 export const translations: Record<Locale, TranslationDictionary> = {
   en: {
-    appTitle: "PAP Character Builder",
+    appTitle: "Prowlers & Paragons: Ultimate Edition - Character Builder",
     heroSummary: "Hero Summary",
     powerLevelLabel: "Power Level / Budget",
     heroPoints: "Hero Points",
@@ -310,7 +310,7 @@ export const translations: Record<Locale, TranslationDictionary> = {
     },
   },
   fr: {
-    appTitle: "Créateur de Personnage PAP",
+    appTitle: "Créateur de Personnage - Prowlers & Paragons: Ultimate Edition",
     heroSummary: "Fiche de Héros",
     powerLevelLabel: "Niveau de puissance / Budget",
     heroPoints: "Points de Héros",
