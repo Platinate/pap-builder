@@ -1,63 +1,44 @@
-import { useState, ReactNode } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import AppContext, { AppContextType, AppType } from ".";
 import { BUDGETS } from "../../constants";
+import { Locale } from "../../i18n/translations";
+import { DEFAULT_HERO } from "../../models/hero";
 
 type Props = { children: ReactNode };
 
-const DEFAULT_STATE: AppType = {
-  budget: BUDGETS[0],
-  hero: {
-    name: "",
-    alias: "",
-    team: "",
-    motivation: "",
-    // ABILITIES
-    agility: 0,
-    intellect: 0,
-    might: 0,
-    perception: 0,
-    thougness: 0,
-    willpower: 0,
-    // TALENTS
-    academics: 0,
-    charm: 0,
-    command: 0,
-    covert: 0,
-    investigation: 0,
-    medicine: 0,
-    professional: 0,
-    science: 0,
-    streetwise: 0,
-    survival: 0,
-    technology: 0,
-    vehicles: 0,
-    // POWERS
-    powers: [],
-    // PERKS
-    perks: [],
-    // FLAWS
-    flaws: [],
-    // GEAR
-    gear: [],
-    edge: 0,
-    health: 0,
-    resolve: 0,
-    heroPoints: 0,
-    notes: "",
-    description: "",
-    details: "",
-    connections: "",
-    origin: "",
-  },
-};
+const LOCALE_STORAGE_KEY = "pap-builder-locale";
+
+function getInitialLocale(): Locale {
+  try {
+    const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    if (saved === "en" || saved === "fr") {
+      return saved;
+    }
+    if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("fr")) {
+      return "fr";
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments
+  }
+  return "en";
+}
 
 export default function AppContextProvider({ children }: Props) {
-  const [state, setState] = useState(DEFAULT_STATE);
+  const [state, setState] = useState<AppType>(() => ({
+    budget: BUDGETS[0],
+    hero: DEFAULT_HERO,
+    locale: getInitialLocale(),
+  }));
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, state.locale);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [state.locale]);
 
   const context: AppContextType = { setState, state };
 
-  return (
-    // <ExampleContext value={context}> // v19
-    <AppContext.Provider value={context}>{children}</AppContext.Provider>
-  );
+  return <AppContext.Provider value={context}>{children}</AppContext.Provider>;
 }

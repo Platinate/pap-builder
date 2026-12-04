@@ -1,9 +1,58 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import React from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import AppContextProvider from "../contexts/AppContext/AppContext";
+import App from "./App";
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+jest.mock("@mui/x-charts/RadarChart", () => ({
+  RadarChart: () => <div data-testid="radar-chart" />,
+}));
+
+beforeEach(() => {
+  window.localStorage.setItem("pap-builder-locale", "en");
+});
+
+test("renders PAP Character Builder with all 7 wizard steps and derived stats", () => {
+  render(
+    <AppContextProvider>
+      <App />
+    </AppContextProvider>,
+  );
+
+  expect(screen.getByText(/PAP Character Builder/i)).toBeInTheDocument();
+  expect(screen.getByText(/Hero Summary/i)).toBeInTheDocument();
+  expect(screen.getByText("EDGE")).toBeInTheDocument();
+  expect(screen.getByText("HEALTH")).toBeInTheDocument();
+  expect(screen.getByText("RESOLVE")).toBeInTheDocument();
+
+  for (const step of [
+    "Abilities",
+    "Talents",
+    "Powers",
+    "Perks",
+    "Flaws",
+    "Motivations",
+    "Gears",
+  ]) {
+    expect(
+      screen.getByRole("tab", { name: new RegExp(step, "i") }),
+    ).toBeInTheDocument();
+  }
+});
+
+test("switches UI language between English and French", () => {
+  render(
+    <AppContextProvider>
+      <App />
+    </AppContextProvider>,
+  );
+
+  fireEvent.click(screen.getByRole("button", { name: "Français" }));
+
+  expect(screen.getByText(/Créateur de Personnage PAP/i)).toBeInTheDocument();
+  expect(screen.getByText(/Fiche de Héros/i)).toBeInTheDocument();
+  expect(screen.getByText("INITIATIVE")).toBeInTheDocument();
+  expect(screen.getByText("SANTÉ")).toBeInTheDocument();
+  expect(screen.getByText("DÉTERMINATION")).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: /Pouvoirs/i })).toBeInTheDocument();
+  expect(screen.getByRole("tab", { name: /Équipement/i })).toBeInTheDocument();
 });

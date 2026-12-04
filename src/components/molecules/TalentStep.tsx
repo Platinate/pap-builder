@@ -1,205 +1,27 @@
-import React from "react";
-import { Stack, TextField } from "@mui/material";
-import { useFormContext, Controller } from "react-hook-form";
+import React, { useContext } from "react";
+import { Grid } from "@mui/material";
+import { TALENT_KEYS } from "../../constants";
+import AppContext from "../../contexts/AppContext";
+import { useTranslation } from "../../i18n/useTranslation";
+import TraitNumberField from "../atoms/TraitNumberField";
 
-const TalentStep = () => {
-  const { control } = useFormContext();
+const TalentStep: React.FC = () => {
+  const { state } = useContext(AppContext);
+  const { t } = useTranslation();
+  const limit = state.budget.limit;
 
   return (
-    <Stack spacing={3}>
-      <Controller
-        name="academics"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
+    <Grid container spacing={2.5}>
+      {TALENT_KEYS.map((key) => (
+        <Grid size={{ xs: 12, sm: 6 }} key={key}>
+          <TraitNumberField
+            name={key}
+            label={t.talents[key]}
+            limit={limit}
           />
-        )}
-      />
-      <Controller
-        name="charm"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="command"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="covert"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="investigation"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="medicine"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="professional"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="science"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="streetwise"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="survival"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="technology"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-      <Controller
-        name="vehicles"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            type="number"
-            label="First Name"
-            fullWidth
-            onChange={(e) => {
-              const value = e.target.value;
-              field.onChange(value === "" ? 0 : parseInt(value, 10));
-            }}
-          />
-        )}
-      />
-    </Stack>
+        </Grid>
+      ))}
+    </Grid>
   );
 };
 

@@ -1,7 +1,11 @@
-declare interface IFlaw {
+export interface IFlawDefinition {
   name: string;
   description: string;
-  cost: number;
+  bonusResolve?: number;
+}
+
+export interface IFlaw extends IFlawDefinition {
+  notes?: string;
 }
 
 export default IFlaw;

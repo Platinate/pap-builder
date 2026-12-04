@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Adventure",
+    "description": "You are a superhero for the thrill, excitement, and adrenaline rush, choosing to live on the edge while protecting others."
+  },
+  {
+    "name": "Altruism",
+    "description": "You concluded through reason and reflection that using your abilities to help is the only sensible way to ensure a better future."
+  },
+  {
+    "name": "Career",
+    "description": "You act as a superhero professionally—for an agency, military, police, or as a hero-for-hire—balancing pragmatism with service."
+  },
+  {
+    "name": "Devotion",
+    "description": "You became a superhero because of someone you care about—to protect, impress, mentor, or stand beside them."
+  },
+  {
+    "name": "Idealism",
+    "description": "You embody and defend the noblest ideals of a people, group, or nation, standing firm for the dream even when institutions falter."
+  },
+  {
+    "name": "Justice",
+    "description": "You step in where the legal system falls short to protect the innocent, fill the gaps, and right wrongs."
+  },
+  {
+    "name": "Knowledge",
+    "description": "You are on a quest for discovery, science, or spiritual enlightenment, helping those you encounter along the way."
+  },
+  {
+    "name": "Nature",
+    "description": "Heroism is in your instincts, DNA, or programming—you do good because it is simply who and what you are."
+  },
+  {
+    "name": "Redemption",
+    "description": "You have made past mistakes and fight as a hero to make amends and prove who you truly want to be."
+  },
+  {
+    "name": "Responsibility",
+    "description": "You believe having extraordinary powers carries a solemn duty or legacy to use them for the good of others."
+  },
+  {
+    "name": "Trouble",
+    "description": "You joined the superhero world to solve a personal problem, control your powers, protect a loved one, or find acceptance."
+  },
+  {
+    "name": "Virtue",
+    "description": "You are a hero simply because it is the right thing to do—an optimist who will always fight for human dignity and freedom."
+  }
+]

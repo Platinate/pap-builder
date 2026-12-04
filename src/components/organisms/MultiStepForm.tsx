@@ -1,19 +1,43 @@
-// organisms/MultiStepForm.tsx
-
-import { useState } from "react";
-import { Box, Button, Paper, Step, StepLabel, Stepper } from "@mui/material";
-
+import React, { useState } from "react";
+import {
+  Box,
+  Button,
+  Paper,
+  Stack,
+  Step,
+  StepButton,
+  Stepper,
+  Typography,
+} from "@mui/material";
+import { useTranslation } from "../../i18n/useTranslation";
+import LanguageSwitcher from "../atoms/LanguageSwitcher";
 import AbilityStep from "../molecules/AbilityStep";
+import BudgetSelector from "../molecules/BudgetSelector";
+import FlawsStep from "../molecules/FlawsStep";
+import GearsStep from "../molecules/GearsStep";
+import MotivationsStep from "../molecules/MotivationsStep";
+import PerksStep from "../molecules/PerksStep";
+import PowersStep from "../molecules/PowersStep";
 import TalentStep from "../molecules/TalentStep";
 
-const steps = ["Abilities", "Talents", "Powers"];
+export const WIZARD_STEP_KEYS = [
+  "abilities",
+  "talents",
+  "powers",
+  "perks",
+  "flaws",
+  "motivations",
+  "gears",
+] as const;
 
 export default function MultiStepForm() {
   const [activeStep, setActiveStep] = useState(0);
+  const { t } = useTranslation();
 
-  const handleNext = () => setActiveStep((prev) => prev + 1);
+  const handleNext = () =>
+    setActiveStep((prev) => Math.min(prev + 1, WIZARD_STEP_KEYS.length - 1));
 
-  const handleBack = () => setActiveStep((prev) => prev - 1);
+  const handleBack = () => setActiveStep((prev) => Math.max(prev - 1, 0));
 
   const renderStep = () => {
     switch (activeStep) {
@@ -21,7 +45,16 @@ export default function MultiStepForm() {
         return <AbilityStep />;
       case 1:
         return <TalentStep />;
-
+      case 2:
+        return <PowersStep />;
+      case 3:
+        return <PerksStep />;
+      case 4:
+        return <FlawsStep />;
+      case 5:
+        return <MotivationsStep />;
+      case 6:
+        return <GearsStep />;
       default:
         return null;
     }
@@ -32,18 +65,41 @@ export default function MultiStepForm() {
       elevation={0}
       sx={{
         height: "100%",
-        p: 4,
+        p: 3,
         display: "flex",
         flexDirection: "column",
       }}
     >
-      <Stepper activeStep={activeStep} sx={{ mb: 4 }}>
-        {steps.map((step) => (
-          <Step key={step}>
-            <StepLabel>{step}</StepLabel>
+      <Stack
+        direction="row"
+        sx={{ justifyContent: "space-between", alignItems: "center", mb: 2 }}
+      >
+        <Typography variant="h5" fontWeight={700}>
+          {t.appTitle}
+        </Typography>
+        <LanguageSwitcher />
+      </Stack>
+
+      <BudgetSelector />
+
+      <Stepper
+        nonLinear
+        activeStep={activeStep}
+        alternativeLabel
+        sx={{ mb: 4 }}
+      >
+        {WIZARD_STEP_KEYS.map((stepKey, index) => (
+          <Step key={stepKey}>
+            <StepButton onClick={() => setActiveStep(index)}>
+              {t.steps[stepKey]}
+            </StepButton>
           </Step>
         ))}
       </Stepper>
+
+      <Typography variant="h6" sx={{ mb: 2 }}>
+        {t.steps[WIZARD_STEP_KEYS[activeStep]]}
+      </Typography>
 
       <Box sx={{ flex: 1 }}>{renderStep()}</Box>
 
@@ -55,11 +111,15 @@ export default function MultiStepForm() {
         }}
       >
         <Button disabled={activeStep === 0} onClick={handleBack}>
-          Back
+          {t.back}
         </Button>
 
-        <Button variant="contained" onClick={handleNext}>
-          {activeStep === steps.length - 1 ? "Submit" : "Next"}
+        <Button
+          variant="contained"
+          onClick={handleNext}
+          disabled={activeStep === WIZARD_STEP_KEYS.length - 1}
+        >
+          {activeStep === WIZARD_STEP_KEYS.length - 1 ? t.complete : t.next}
         </Button>
       </Box>
     </Paper>

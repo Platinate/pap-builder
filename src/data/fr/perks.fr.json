@@ -1,0 +1,54 @@
+{
+  "Authority": {
+    "name": "Autorité",
+    "description": "Vous disposez d'une autorité légale, institutionnelle ou sociale : accréditation secrète, immunité diplomatique, pouvoir d'arrestation ou titre de noblesse."
+  },
+  "Contacts": {
+    "name": "Contacts",
+    "description": "Vous connaissez des informateurs dans un domaine précis (académique, affaires, criminel, juridique, médias, militaire, police, politique, scientifique) — 1 PH par type de contact."
+  },
+  "Fame": {
+    "name": "Célébrité",
+    "description": "Vous êtes largement reconnu et apprécié du public, que ce soit sous votre identité civile ou héroïque."
+  },
+  "Fourth Wall": {
+    "name": "Quatrième Mur",
+    "description": "Vous savez que vous êtes dans un comic book et gagnez 1 point de Détermination (une fois par scène) lorsqu'une blague brisant le quatrième mur fait rire la table."
+  },
+  "Headquarters": {
+    "name": "Quartier Général",
+    "description": "Vous possédez une base d'opérations ; chaque Point de Héros dépensé octroie 3 Points de Base pour concevoir votre QG."
+  },
+  "Infamy": {
+    "name": "Mauvaise Réputation",
+    "description": "Vous avez une réputation terrifiante dans le milieu criminel ; les criminels ordinaires vous craignent et cherchent à vous apaiser."
+  },
+  "Patron": {
+    "name": "Mécène",
+    "description": "Une personne, un groupe ou une organisation soutient vos activités héroïques en informations, équipement et financement."
+  },
+  "Pet/Sidekick": {
+    "name": "Animal / Accompagnateur",
+    "description": "Vous avez un compagnon héroïque créé avec 10 Points de Héros par PH dépensé (jusqu'à la moitié de votre total de PH)."
+  },
+  "Reputation": {
+    "name": "Réputation",
+    "description": "Vous bénéficiez d'une grande crédibilité, autorité ou respect professionnel dans un milieu particulier."
+  },
+  "Resources": {
+    "name": "Ressources",
+    "description": "Vous avez accès à un approvisionnement régulier d'équipement spécialisé via un contact ou une cache secrète, sans être nécessairement riche."
+  },
+  "Unique Vehicle": {
+    "name": "Véhicule Unique",
+    "description": "Vous possédez un ou plusieurs véhicules personnalisés ; chaque Point de Héros dépensé octroie 25 Points de Véhicule."
+  },
+  "Wealth": {
+    "name": "Richesse",
+    "description": "Vous êtes véritablement fortuné, capable d'acquérir résidences, véhicules de luxe et de financer vous-même votre équipement héroïque."
+  },
+  "Great Wealth": {
+    "name": "Grande Fortune",
+    "description": "Vous comptez parmi les personnes les plus riches du monde ; l'argent n'a plus d'importance et vous pouvez dépenser 1 Détermination par épisode pour un achat extravagant."
+  }
+}

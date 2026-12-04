@@ -1,0 +1,997 @@
+[
+  {
+    "name": "Adaptation",
+    "description": "Your body instantly adapts to your surroundings, letting you breathe, move around, sense things, and survive in alien or hostile environments. For example, you might grow gills, fins, and a membrane over your eyes while underwater, plus you’d become immune...",
+    "cost": 12,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Alternate Form",
+    "description": "You can turn into a different form.  Create this form as a separate Hero (see below).",
+    "cost": 4,
+    "costType": "flat",
+    "multipleBuy": true,
+    "baseRank": null
+  },
+  {
+    "name": "Animal Control",
+    "description": "Whether through mind control or friendly communication, you can make animals do what you want for the Power’s duration by making an Animal Control roll against their Willpower.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Animal Empathy",
+    "description": "You share an empathic understanding with animals. Animals are unlikely to attack you without good reason, such as if they’re injured or protecting their young, and even then, you may be able to dissuade them (especially if you have snacks because, well,...",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Animal Mimicry",
+    "description": "You can mimic animals, gaining their Powers at the lower of their Power rank or your Power rank.  When mimicking an animal, you gain all their Powers, even ones that would seem to rely on body parts you lack (claws, gills, wings, etc.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Animation",
+    "description": "You can animate images and objects, bringing them to life until the end of the scene or until you dismiss them.  Animated images step off the page, screen, wall, or surface on which you found them and grow to their actual real-world size.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Armor",
+    "description": "You have armor or a personal force field that repels damage.  You can use this Power as a passive defense against physical attacks and energy attacks, regardless of the type of damage they inflict.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "toughness"
+  },
+  {
+    "name": "Astral Projection",
+    "description": "Your astral form can leave your physical body.  You gain Invisible, Phasing (Intangible), and Super Senses (Astral Sight) while in astral form, although you can make yourself visible if you wish.",
+    "cost": 12,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Attuned",
+    "description": "You are attuned to some aspect of nature like currents and tides, plate tectonics, or weather patterns, to a particular geographic area like a city, forest, jungle, or sacred grove, or to the larger cosmos in general.  You can tell when dramatic or unusual...",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Aura",
+    "description": "Your body inflicts a specific type of energy damage on contact (pick one).  Anyone who touches you suffers an attack using your Aura rank that can only be resisted with passive defenses.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Banish",
+    "description": "You can banish a target to another time, place, or dimension (pick one) by making a Banish roll against their Willpower or one of their active defenses. If you wish, you can specify that your version of the Power is resisted with Toughness instead of...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Blast",
+    "description": "You can fire a damaging ranged attack. You must specify the kind of damage inflicted when you buy this Power (unless you apply the Weapons Con discussed below).",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Blending",
+    "description": "Your coloring can change to match your environment, granting you a +3d bonus on Covert rolls to avoid being seen. If you remain still, you can also make a Covert roll at half your rank (after taking the +3d bonus into account) to avoid being seen when you...",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Blind",
+    "description": "You can blind a living target for the Power’s duration by making a Blind roll against their Toughness or one of their active defenses.  Targets affected by this Power suffer a −3d penalty to their attack and active defense rolls in combat unless they have...",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Blind Fighting",
+    "description": "You don’t rely on vision in combat. As a result, you suffer no penalties or adverse effects when fighting in the dark or against opponents you can’t see, whatever the reason.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Blink",
+    "description": "You use your Powers to blink in and out of reality during combat.  This can mean any number of things: phasing in and out of the physical world, rapidly changing your size and/or shape, sliding through dimensional portals, teleporting around opponents, or...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Boost",
+    "description": "You can raise the rank of one specific Ability, Talent, or Power (pick one) up to this Power’s rank.  This Power costs as many Hero Points per rank as the Trait it affects and uses that Trait as its baseline rank.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Buff",
+    "description": "You can spend 1 point of Resolve to bolster yourself and all allies within range, granting you all a +1d bonus on all challenge rolls for the rest of the scene.  Your allies must remain within the Power’s area of effect to get this bonus.",
+    "cost": 12,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Clairvoyance",
+    "description": "You can see things at distant locations as if you were there.  If the location is somehow shielded from you, you must make a Willpower roll against the shielding rank to use this Power.",
+    "cost": 9,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Cloud Minds",
+    "description": "You can cloud the minds of living beings, effectively making yourself invisible to everyone within Distant Range.  Characters affected by this Power can’t see, hear, or otherwise detect you in any way unless they make a successful Willpower roll against...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Communications",
+    "description": "You can detect, receive, store, and transmit communications and information across whatever networks exist in your game.  Your range is worldwide or farther if it makes sense in the game world.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Constructs",
+    "description": "You can create and manipulate constructs of solid force.  You can create simple geometric shapes and physical objects like airfoils, balls, bars, cages, columns, crowbars, hammers, hands, nets, parachutes, ramps, ropes, walls, wedges, and so on.",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Danger Sense",
+    "description": "You have the uncanny ability to detect immediate physical danger, even from sources you have no way of sensing, like a bomb under the floor.  Use this Power instead of Perception when making rolls to detect danger and when determining your Edge.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "perception",
+    "affectsResolve": false
+  },
+  {
+    "name": "Darkness",
+    "description": "You can fill the space around you with darkness, dust, fog, smoke, or some other obscuring element through which only you and those unaffected by the obscuring element can see.  Make up the specifics when you select this Power.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Dazzle",
+    "description": "You can emit a blinding flash that overwhelms the senses of all living beings within range, friend and foe alike, by making a Dazzle roll against their Willpower or one of their active defenses.  Targets affected by this Power are stunned for one page...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": true,
+    "baseRank": null
+  },
+  {
+    "name": "Deflection",
+    "description": "You can deflect and redirect ranged attacks (but not area attacks).  Decide whether you can deflect physical attacks or energy attacks when you select this Power.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Density",
+    "description": "You can increase your density.  While dense, you can substitute your current Density rank for your Might and Toughness, and you gain Armor at that rank as well.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Detection",
+    "description": "You can detect the presence and pinpoint the location of something: a particular type of energy or matter, a certain kind of being or object, a specific emotion or mental state, life, death, taxes, or whatever else you want.  This Power normally works...",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Determination",
+    "description": "Your determination is legendary, even for a Hero.  You begin every issue with 1 extra point of Resolve for every 5 Hero Points you put into Determination.",
+    "cost": 5,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Dimensional Travel",
+    "description": "You can travel to other dimensions.  Although it involves travel, you must spend an action to use this Power.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Dispel",
+    "description": "You can free a being or object within range from the effect of any Power that has an ongoing duration by making a Dispel roll against that Power’s rank.  You can only dispel Powers from one Source (pick one).",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Drain",
+    "description": "You can drain a character’s Abilities, Talents, and Powers from a specific Source (pick one) by making a Drain roll against their highest-ranked Trait that shares this Source.  Drained Abilities and Talents drop to 1d for the Power’s duration, while...",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Duplication",
+    "description": "You can spend an action to create a duplicate of yourself.  Your duplicate is an exact copy of you but lacks this Power.",
+    "cost": 25,
+    "costType": "flat",
+    "multipleBuy": true,
+    "baseRank": null
+  },
+  {
+    "name": "Elemental Control",
+    "description": "You can create and control one type of energy, matter, or phenomenon (called an element).  Common elements include air, cold, earth and stone, electricity, fire, friction, garbage, gravity, heat, ice, light, magnetism, metal, plants, plasma, radiation,...",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Emotion Control",
+    "description": "You can cause anyone within range to experience an overwhelming emotion or mental state such as anger, confusion, fear, love, lust, or sadness by making an Emotion Control roll against their Willpower. The GM determines how the target reacts based on the...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Energy Absorption",
+    "description": "You can absorb one type of energy (pick one) by siphoning it from a nearby source or getting struck by an attack.  You absorb a number of ranks equal to the lesser of the energy’s rank or your Power rank.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": true,
+    "baseRank": null
+  },
+  {
+    "name": "Ensnare",
+    "description": "You can ensnare an opponent in something like ice, vines, or webbing that prevents them from taking physical actions for the Power’s duration by making an Ensnare roll against their Might or one of their active defenses. Targets can also use Aura as a...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Evasion",
+    "description": "You are a nimble combatant who’s always in motion.  You can use Evasion instead of Agility when making active defense rolls and movement rolls (although this isn’t a Travel Power and doesn’t actually let you move any faster than normal).",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "agility"
+  },
+  {
+    "name": "Expertise",
+    "description": "You have a specialization of some kind, often a specific area of knowledge, proficiency, or skill.  Your specialization must fall under one of your Abilities or Talents.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Extra Limbs",
+    "description": "You have extra arms, prehensile hair, a prehensile tail, tentacles, or something similar.  Aside from the numerous advantages of having extra manipulative limbs, you gain a +2d bonus to your attack and defense rolls when grappling.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Flight",
+    "description": "This Travel Power lets you fly like a bird, or a plane, or a cow with jet engines strapped onto its terrified back.  You get the idea.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Force Field",
+    "description": "You can project a force field that repels damage.  Characters protected by the force field can use your Power rank as a passive defense against both physical attacks and energy attacks, and are completely immune to such attacks if their attack rank is less...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Form (Energy Form)",
+    "description": "Turn into one type of energy, gaining Aura and Flight at this Power rank and immunity to physical and energy attacks.",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Form (Gaseous Form)",
+    "description": "Turn into gas or mist, becoming immune to physical attacks and able to slip through tiny openings.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Form (Liquid Form)",
+    "description": "Turn into liquid, gaining immunity to most physical attacks and flowing through small gaps.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Gestalt",
+    "description": "You must have the Alter Ego Flaw to select this Power.  Assuming you do, your empowered form is the product of two people merging.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Growth",
+    "description": "You can grow as large as shown on the Growth table.  At rank 4d or higher, your weight rank equals your current Growth rank.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Hard to Kill",
+    "description": "You are hard to kill. You can be killed, but it would take something extreme, like being beheaded, dissolved in acid, or tossed into a volcano. Although Heroes can’t die in standard P&P, characters with this power know they’re hard to kill and can",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Healing",
+    "description": "You can heal the injuries of anyone you touch.  Your Power rank equals the maximum number of points of damage you can heal per day.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Hibernation",
+    "description": "You can enter a state of suspended animation and remain that way as long as you wish.  You barely age and don’t need to breathe, eat, or drink anything while hibernating.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Hyper Breath",
+    "description": "You can inhale and exhale gale-force winds that can pull things toward you or push them away from you.  This requires a successful Hyper Breath roll against the greater of each target’s Might or weight rank.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Illusions",
+    "description": "You can create illusions.  Your illusions can be as small as you like, or they can fill the Power’s area of effect with illusory sights and sounds.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Immortality",
+    "description": "You can’t die or you don’t stay dead.  Maybe you always come back to life, maybe your consciousness gets transferred into a clone or duplicate body, etc.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Immunity",
+    "description": "You are immune to certain attacks, conditions, effects, energies, hazards, or Powers. Select one or more of the following immunities or make up your own.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Inanimate",
+    "description": "You aren’t alive, at least not in the usual sense.  You might be a construct, a robot, undead, or something else.",
+    "cost": 9,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Invisibility",
+    "description": "You can turn invisible.  You can still be detected by other senses, by Powers like Attuned, Radar, and Super Senses, and by how you affect the environment (footprints in mud or snow, the movement of fog or rain, etc.",
+    "cost": 9,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Irritant",
+    "description": "You can fill the area around you with an effect like a blinding sandstorm, hurricane force winds, noxious gas, or a swarm of insects.  Everyone in the area other than you suffers a −2d penalty to all challenge rolls (other than passive defense rolls)...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Languages",
+    "description": "All characters can speak one or two languages, but you speak a number of extra languages equal to your Intellect. You can select these languages ahead of time or during play.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Leadership",
+    "description": "You lead your team in battle. As long as you can see and communicate with them, you can spend a free action to let each of your allies reroll one challenge roll per combat scene.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Leaping",
+    "description": "This Travel Power lets you jump incredible distances, as shown on the Leaping table. Subtract 1d from your Power rank to determine how high you can jump straight up. Leaping can",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "might",
+    "affectsResolve": false
+  },
+  {
+    "name": "Life Drain",
+    "description": "You can drain the life of any living being you touch by making a Life Drain roll against their Toughness or one of their active defenses.  If you wish, you can specify that your version of the Power is resisted with Willpower instead of Toughness, but...",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Light/Effect",
+    "description": "You can generate light, normally visible light but you can generate ultraviolet light if you prefer.  This is effortless and always considered a free action.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Lightning Reflexes",
+    "description": "You have incredible reflexes.  Increase your Edge by 6.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Luck",
+    "description": "You are incredibly lucky or so skilled that you make everything look easy.  You gain a number of Luck dice equal to your Luck rank at the start of every issue.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Machine Control",
+    "description": "You can control machines and electronic devices at up to Distant Range.  For example, you can use this Power to hack into a computer, deactivate a security camera, or remotely control a car.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Martial Arts",
+    "description": "You are a master of unarmed combat.  You can use this Power to perform and defend yourself against close combat attacks.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "might"
+  },
+  {
+    "name": "Master of Disguise",
+    "description": "You are a master of disguise.  You can create extremely realistic disguises in one short scene or less, assuming you have on hand whatever materials and supplies you need (and in a pinch, you can do wonders with ordinary household goods).",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Matter Chameleon",
+    "description": "You can take on the properties of objects you touch for the rest of the scene.  This works like Solid Form, but your effective Power rank equals the lesser of your Matter Chameleon rank or the Structure of the object.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Mind Blast",
+    "description": "You can fire a mental attack that targets the mind or spirit, inflicting psychic damage on living beings by making a Mind Blast roll against your target’s Willpower. This Power has no effect on inanimate objects and in fact goes right through them unless...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Mind Control",
+    "description": "You can make any living being within Distant Range do what you wish for the Power’s duration by making a Mind Control roll against their Willpower.  You can control your target immediately, or you can spend 1 Resolve to implant suggestions that will be...",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Nullify",
+    "description": "You can create a dampening field that nullifies the Abilities, Talents, and Powers of all characters within range, friend and foe alike.  Nullified Abilities and Talents drop to 1d, while nullified Powers completely stop working.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Omni-Power",
+    "description": "You possess a versatile ability that lets you mimic other Powers at this Power’s rank.  You can mimic any number of Powers per page, and you can switch between them in an instant, but each use of this Power after the first on the same page lowers your...",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Phasing",
+    "description": "You can shift your body out of phase with the physical world.  This makes you immune to physical attacks and effects (including energy attacks), but not to mental ones.",
+    "cost": 9,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Plasticity",
+    "description": "Your body is rubbery and elastic, allowing you to mold yourself into different shapes and squeeze through the tightest openings.  You can create different effects at your Plasticity rank by shaping yourself into different forms.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Polymorph",
+    "description": "You can turn living beings into some harmless or helpless form (a frog, a sheep, a statue, whatever) by making a Polymorph roll against their Toughness or one of their active defenses.  If you wish, you can specify that your version of the Power is...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Portable Storehouse",
+    "description": "You can access a storehouse of mundane weapons, armor, gear, and even vehicles from wherever you are.  This might involve teleporting these things to and from a secret warehouse, pulling them out of a magic bag or hat, carrying them around in shrunken...",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Possession",
+    "description": "You can possess the body of living beings within Distant Range by making a Possession roll against your target’s Willpower.  While possessing someone, you use their physical Abilities, Talents, and Powers and your mental Abilities, Talents, and Powers...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Power Absorption",
+    "description": "You can steal a character’s Abilities, Talents, and Powers from a specific Source (pick one) by making a Power Absorption roll against their highest-ranked Trait that shares this Source or one of their active defenses.  If successful, your target falls...",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Power Mimicry",
+    "description": "You can mimic a character’s Abilities, Talents, and Powers from a specific Source (pick one) by making a Power Mimicry roll against their highest-ranked Trait that shares this Source or one of their active defenses.  If successful, you gain the mimicked...",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Precognition",
+    "description": "You can rewrite events that have already happened, perhaps because you can see into the future, predict the most likely outcome of any course of action, or actually turn back time.  However this works, you can spend Resolve to negate something that just...",
+    "cost": 12,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Preparation",
+    "description": "Thanks to your penchant for meticulous research and planning, you tend to be prepared for any situation.  As discussed in Chapter 5, all Heroes can spend 1 Resolve to make up some minor detail about the game world, often a lucky break that works in their...",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Psi-Screen",
+    "description": "You’ve honed your mental and spiritual defenses.  Use Psi-Screen instead of Willpower when defending yourself against mental attacks and resisting mental damage and effects.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "willpower"
+  },
+  {
+    "name": "Psychometry",
+    "description": "You can pick up psychic impressions and glean information from physical objects.  You can ask the GM about the basic history of any inanimate object you touch.",
+    "cost": 9,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Quick Change",
+    "description": "You can change your attire and/or grooming (hairstyle, makeup, etc. ) in an instant.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Radar",
+    "description": "You have some kind of radar sense that provides a three- dimensional image of your surroundings. This doesn’t let you see flat images like print, pictures, or video displays.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Regeneration",
+    "description": "You recover from injuries very quickly: you heal 1 point of damage per hour. If you get knocked unconscious, you awaken as soon as you heal 1 point of damage (if not revived sooner).",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Resistance",
+    "description": "You are especially resistant to one type of damage or effect (pick one), using Resistance in place of Toughness as a passive defense against it.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": true,
+    "baseRank": "toughness"
+  },
+  {
+    "name": "Running",
+    "description": "This Travel Power lets you run faster than normal.  This can also represent rolling on wheels, skating, or even bouncing like a ball.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Separation",
+    "description": "You can detach your body parts without the usual side effects like screaming and bleeding to death.  Your detached parts act independently and can generally do whatever a detached but otherwise healthy body part might reasonably be able to do, taking your...",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Shockwave",
+    "description": "You can generate a concussive wave that targets everyone within range, friend and foe alike.  This requires a successful Shockwave roll against the greater of each target’s Might or weight rank.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Shrinking",
+    "description": "You can shrink, becoming as small as shown on the Shrinking table and lowering your weight rank by your current Shrinking rank until it reaches 0d.  You can substitute your current Shrinking rank for your Agility.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Slay",
+    "description": "You can harm living targets you touch by making a Slay roll against their Toughness or one of their active defenses.  If you wish, you can specify that your version of the Power is resisted with Willpower instead of Toughness, but active defenses will...",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Slick",
+    "description": "You can make all or any portion of the ground within range slippery for the rest of the scene or until you dispel this effect.  Anyone attempting to cross the slick must make an Agility roll against your Power rank to avoid falling.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Speak with Dead",
+    "description": "You can momentarily animate the bodies of the dead to speak with them.  This lets you ask the deceased your Power rank number of questions which must be answered truthfully.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Specialty",
+    "description": "This Power is only available in Street Level and Low Level games, typically ones involving Heroes who lack true superpowers and share similar backgrounds, characteristics, and/or training.  It provides niche protection that helps differentiate characters...",
+    "cost": 0,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Spinning",
+    "description": "You can spin along your axis at superhuman speed. This lets you use Spinning in place of Might when performing and defending yourself against close combat attacks, grabs, holds, escapes, and combat stunts. You can also use Spinning in place of Agility",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Star Gate",
+    "description": "You can instantly transport yourself to distant worlds.  Although it involves travel, you must spend an action to use this Power.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Stretching",
+    "description": "You can stretch, telescope, or extend your body, or maybe you have long reach.  You can perform close combat attacks and grappling attacks against targets that aren’t adjacent to you.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Strike",
+    "description": "You can deliver devastating close-combat strikes using claws, weapons, or raw force, substituting Strike for Might on melee attacks.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": "might"
+  },
+  {
+    "name": "Stun",
+    "description": "You can incapacitate a living opponent by disabling them, stunning them, paralyzing them, putting them to sleep, or doing anything else that takes them out of the action by making a Stun roll against their Toughness or one of their active defenses. If you...",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Summoning",
+    "description": "You can animate, call, or summon Minions to do your bidding.  Your Power rank determines how many Minions you can summon per scene, as shown on the Summoning table.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Super Senses",
+    "description": "Enhance one or more senses (Acute, Analytic, Night Vision, Thermal, Tracking, etc.) using Perception as baseline.",
+    "cost": 1,
+    "costType": "flat",
+    "multipleBuy": true,
+    "baseRank": "perception",
+    "affectsResolve": false
+  },
+  {
+    "name": "Super Speed",
+    "description": "You move at superhuman speed. This works like any other Travel Power and then some. You can run at Power rank speed, your Agility effectively",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Swimming",
+    "description": "This Travel Power lets you swim at superhuman speed through water.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Swing Line",
+    "description": "This Travel Power allows you to ascend, descend, and swing from place to place.  It only works outdoors or in large indoor areas with enough overhead space for you to swing around.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Telekinesis",
+    "description": "You can move objects at up to Distant Range with your mind.  Use your Telekinesis rank as your effective Might when doing so.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Telepathy",
+    "description": "You can read minds and transmit your thoughts to anyone within Distant Range.  You can sense sentient minds within range, but other telepaths can cloak their mental presence if they wish.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Teleportation",
+    "description": "You can instantly travel as far as shown on the Teleportation table.  You can teleport through solid objects, but not through force fields.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Time Stop",
+    "description": "You can stop the flow of time in the Power’s area of effect for a number of pages equal to your Power rank or until you dispel this effect.  This costs 1 Resolve the first time you use this Power in a scene, 2 Resolve the second time, 3 Resolve the third...",
+    "cost": 3,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Time Travel",
+    "description": "You can travel through time, forward or backward, as far as you like.  Although it involves travel, you must spend an action to use this Power.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Total Recall",
+    "description": "You automatically remember anything you pay attention to, and you can make an Intellect roll against whatever threshold the GM decides to see if you noticed specific background details as well.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Tracer",
+    "description": "You can tag objects you touch with a tracer.  Once tagged, you can follow objects anywhere in the world for the rest of the story.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Transformation (Animal Forms)",
+    "description": "Transform into natural animals, gaining their physical traits and powers up to this Power rank.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Transformation (Shapeshifting)",
+    "description": "Alter your body into other forms, creatures, or objects up to this Power rank.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Transmutation",
+    "description": "You can alter the chemical composition of inanimate matter that you touch.  You can automatically affect gas within Close Range of you.",
+    "cost": 2,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Tunneling",
+    "description": "This Travel Power lets you travel by digging your way through the ground.  You can collapse your tunnels behind you or leave them open for others to follow.",
+    "cost": 1,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null,
+    "affectsResolve": false
+  },
+  {
+    "name": "Two-Dimensional",
+    "description": "You can become two-dimensional, like a shadow (whether you take on the appearance of a black silhouette is up to you).  This renders you weightless and silent, but you can still affect and be affected by the three-dimensional world as usual.",
+    "cost": 6,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Two-Fisted",
+    "description": "You use both hands in combat.  You can spend 1 Resolve to defeat twice as many Minions as usual (2 per net success rolled) when making a physical attack.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Vanish",
+    "description": "You can vanish from sight in the blink of an eye and move as far as you can in one page without anyone seeing where you went.  This often happens under the cover of a blinding flash or a puff of smoke.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Variant",
+    "description": "This Power grants you a different version of another power you already have.  Although you only spend 3 Hero Points to buy a Variant Power, it must be worth the same number of Hero Points as the original.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Ventriloquism",
+    "description": "You are a master of mimicry and ventriloquism.  You can mimic almost any sound, imitate others effectively, and make your voice seem to come from another location.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Wall-Crawling",
+    "description": "You can stick to walls and ceilings and can move along them at your normal speed.  If your Power rank is lower than your Might, use your Power rank to determine how much weight you can carry while wall-crawling.",
+    "cost": 0.5,
+    "costType": "per_rank",
+    "multipleBuy": false,
+    "baseRank": null
+  },
+  {
+    "name": "Weakness Detection",
+    "description": "You can find the weak points of any person or object you observe in person.  If you spend 1 Resolve, your physical and energy attacks effectively gain the Penetrating Pro against that person or object for the rest of the scene.",
+    "cost": 3,
+    "costType": "flat",
+    "multipleBuy": true,
+    "baseRank": null
+  }
+]

@@ -1,12 +1,22 @@
-export type PowerSource = "tech" | "magic" | "innate";
+import { AbilityKey, POWER_SOURCES } from "../constants";
 
-declare interface IPower {
+export type PowerSource = (typeof POWER_SOURCES)[number];
+export type PowerCostType = "per_rank" | "flat";
+
+export interface IPowerDefinition {
   name: string;
-  source: PowerSource;
-  cost: number;
-  rank: number;
   description: string;
-  scalabe: boolean;
+  cost: number;
+  costType: PowerCostType;
+  multipleBuy: boolean;
+  baseRank: AbilityKey | null;
+  affectsResolve?: boolean;
+}
+
+export interface IPower extends IPowerDefinition {
+  source: PowerSource;
+  rank: number;
+  scalable?: boolean;
 }
 
 export default IPower;

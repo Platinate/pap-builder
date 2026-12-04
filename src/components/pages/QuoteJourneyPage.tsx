@@ -1,81 +1,61 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import { Grid } from "@mui/material";
-import { FormProvider, useForm } from "react-hook-form";
-import { AppType } from "../../contexts/AppContext";
+import { FormProvider, useForm, useWatch } from "react-hook-form";
+import AppContext from "../../contexts/AppContext";
+import IHero, { DEFAULT_HERO } from "../../models/hero";
+import { calculateDerivedStats } from "../../utils/heroCalculations";
 import MultiStepForm from "../organisms/MultiStepForm";
 import SummaryPanel from "../organisms/SummaryPanel";
-import IHero from "../../models/hero";
 
 export default function QuoteJourneyPage() {
+  const { state } = useContext(AppContext);
   const methods = useForm<IHero>({
     mode: "onChange",
-    defaultValues: {
-      name: "",
-      alias: "",
-      team: "",
-      motivation: "",
-      // ABILITIES
-      agility: 0,
-      intellect: 0,
-      might: 0,
-      perception: 0,
-      thoughness: 0,
-      willpower: 0,
-      // TALENTS
-      academics: 0,
-      charm: 0,
-      command: 0,
-      covert: 0,
-      investigation: 0,
-      medicine: 0,
-      professional: 0,
-      science: 0,
-      streetwise: 0,
-      survival: 0,
-      technology: 0,
-      vehicles: 0,
-      // POWERS
-      powers: [],
-      // PERKS
-      perks: [],
-      // FLAWS
-      flaws: [],
-      // GEAR
-      gear: [],
-      edge: 0,
-      health: 0,
-      resolve: 0,
-      heroPoints: 0,
-      notes: "",
-      description: "",
-      details: "",
-      connections: "",
-      origin: "",
-    },
+    defaultValues: DEFAULT_HERO,
   });
+
+  const watchedValues = useWatch({ control: methods.control });
+
+  useEffect(() => {
+    const derived = calculateDerivedStats(watchedValues, state.budget);
+
+    if (watchedValues.edge !== derived.edge) {
+      methods.setValue("edge", derived.edge);
+    }
+    if (watchedValues.health !== derived.health) {
+      methods.setValue("health", derived.health);
+    }
+    if (watchedValues.resolve !== derived.resolve) {
+      methods.setValue("resolve", derived.resolve);
+    }
+    if (watchedValues.heroPoints !== derived.heroPointsSpent) {
+      methods.setValue("heroPoints", derived.heroPointsSpent);
+    }
+  }, [watchedValues, state.budget, methods]);
 
   return (
     <FormProvider {...methods}>
-      <Grid container sx={{ height: "100vh" }}>
+      <Grid container sx={{ minHeight: "100vh" }}>
         <Grid
-          size={6}
+          size={{ xs: 12, md: 6 }}
           sx={{
             overflowY: "auto",
-            p: 4,
+            p: 3,
           }}
         >
           <MultiStepForm />
         </Grid>
 
         <Grid
-          size={6}
+          size={{ xs: 12, md: 6 }}
           sx={{
-            position: "sticky",
+            position: { md: "sticky" },
             top: 0,
-            height: "100vh",
-            p: 4,
+            height: { md: "100vh" },
+            overflowY: "auto",
+            p: 3,
             bgcolor: "grey.50",
-            borderLeft: 1,
+            borderLeft: { md: 1 },
             borderColor: "divider",
           }}
         >

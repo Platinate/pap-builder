@@ -1,0 +1,50 @@
+{
+  "Adventure": {
+    "name": "Aventure",
+    "description": "Vous êtes un super-héros pour le frisson, l'excitation et l'adrénaline, choisissant de vivre dangereusement tout en protégeant les autres."
+  },
+  "Altruism": {
+    "name": "Altruisme",
+    "description": "Vous avez conclu par la raison qu'utiliser vos capacités pour aider est la seule voie sensée pour assurer un avenir meilleur."
+  },
+  "Career": {
+    "name": "Carrière",
+    "description": "Vous exercez en tant que super-héros professionnel — pour une agence, l'armée, la police ou comme héros à louer — en conciliant pragmatisme et service."
+  },
+  "Devotion": {
+    "name": "Dévouement",
+    "description": "Vous êtes devenu super-héros pour quelqu'un qui vous est cher — pour le protéger, l'impressionner, le guider ou rester à ses côtés."
+  },
+  "Idealism": {
+    "name": "Idéalisme",
+    "description": "Vous incarnez et défendez les plus nobles idéaux d'un peuple, d'un groupe ou d'une nation, restant fidèle au rêve même quand les institutions vacillent."
+  },
+  "Justice": {
+    "name": "Justice",
+    "description": "Vous intervenez là où le système judiciaire échoue afin de protéger les innocents, combler les failles et réparer les injustices."
+  },
+  "Knowledge": {
+    "name": "Connaissance",
+    "description": "Vous poursuivez une quête de découverte, de science ou d'illumination spirituelle, aidant ceux que vous croisez en chemin."
+  },
+  "Nature": {
+    "name": "Nature",
+    "description": "L'héroïsme est inscrit dans votre instinct, votre ADN ou votre programmation — vous faites le bien parce que c'est tout simplement votre nature."
+  },
+  "Redemption": {
+    "name": "Rédemption",
+    "description": "Vous avez commis des erreurs par le passé et vous combattez comme héros pour vous racheter et prouver qui vous voulez vraiment être."
+  },
+  "Responsibility": {
+    "name": "Responsabilité",
+    "description": "Vous estimez que posséder des pouvoirs extraordinaires implique un devoir ou un héritage solennel de les utiliser pour le bien d'autrui."
+  },
+  "Trouble": {
+    "name": "Ennuis",
+    "description": "Vous avez rejoint le monde des super-héros pour résoudre un problème personnel, maîtriser vos pouvoirs, sauver un proche ou trouver votre place."
+  },
+  "Virtue": {
+    "name": "Vertu",
+    "description": "Vous êtes un héros simplement parce que c'est juste — un optimiste qui se battra toujours pour la dignité et la liberté humaines."
+  }
+}

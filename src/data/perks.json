@@ -1,0 +1,71 @@
+[
+  {
+    "name": "Authority",
+    "cost": 3,
+    "description": "You hold legal, institutional, or social authority such as security clearance, diplomatic immunity, arrest powers, or noble rank."
+  },
+  {
+    "name": "Contacts",
+    "cost": 1,
+    "variableCost": true,
+    "description": "You know people in a specific field (academic, business, criminal, legal, media, military, police, political, scientific) who provide information and favors (1 HP per contact type)."
+  },
+  {
+    "name": "Fame",
+    "cost": 3,
+    "description": "You are widely recognized and generally liked by the public, applying to either your civilian or heroic identity."
+  },
+  {
+    "name": "Fourth Wall",
+    "cost": 6,
+    "description": "You know you are in a comic book and can earn 1 Resolve (once per scene) when a fourth-wall joke gets the table laughing."
+  },
+  {
+    "name": "Headquarters",
+    "cost": 1,
+    "variableCost": true,
+    "description": "You maintain a base of operations; each Hero Point spent grants 3 Base Points to build your headquarters."
+  },
+  {
+    "name": "Infamy",
+    "cost": 3,
+    "description": "You have a fearsome reputation in the criminal underworld; ordinary criminals fear and seek to appease you."
+  },
+  {
+    "name": "Patron",
+    "cost": 3,
+    "description": "A person, group, or organization supports your heroic activities with information, equipment, and funding."
+  },
+  {
+    "name": "Pet/Sidekick",
+    "cost": 1,
+    "variableCost": true,
+    "description": "You have a heroic companion built with 10 Hero Points per Hero Point spent (up to half your total Hero Points)."
+  },
+  {
+    "name": "Reputation",
+    "cost": 3,
+    "description": "You command authority, credibility, or professional respect within a particular arena."
+  },
+  {
+    "name": "Resources",
+    "cost": 1,
+    "description": "You have access to a steady supply of specialized equipment through a contact or hidden cache without necessarily being wealthy."
+  },
+  {
+    "name": "Unique Vehicle",
+    "cost": 1,
+    "variableCost": true,
+    "description": "You own one or more custom vehicles; each Hero Point spent grants 25 Vehicle Points."
+  },
+  {
+    "name": "Wealth",
+    "cost": 3,
+    "description": "You are genuinely rich, able to afford luxury homes, vehicles, and fund your own hero gear."
+  },
+  {
+    "name": "Great Wealth",
+    "cost": 6,
+    "description": "You are among the wealthiest people in the world; money is nearly meaningless and you can spend 1 Resolve once per issue for an absurd purchase."
+  }
+]
