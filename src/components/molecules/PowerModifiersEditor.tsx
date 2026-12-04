@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   Autocomplete,
   Box,
@@ -15,22 +15,33 @@ import {
   Typography,
 } from "@mui/material";
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form";
+import powerSpecificProsConsData from "../../data/powerSpecificProsCons.json";
 import prosConsData from "../../data/prosCons.json";
-import { getLocalizedEntry } from "../../i18n/localizeData";
+import { getLocalizedModifier } from "../../i18n/localizeData";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import { IModifierDefinition } from "../../models/modifier";
 import { PowerCostType } from "../../models/power";
+import InfoTooltip from "../atoms/InfoTooltip";
 
-const ALL_MODIFIERS = prosConsData as IModifierDefinition[];
+const GENERAL_MODIFIERS: IModifierDefinition[] = (
+  prosConsData as IModifierDefinition[]
+).map((m) => ({ ...m, scope: "general" }));
+
+const POWER_SPECIFIC_MAP = powerSpecificProsConsData as Record<
+  string,
+  IModifierDefinition[]
+>;
 
 type PowerModifiersEditorProps = {
   powerIndex: number;
+  powerName: string;
   powerCostType?: PowerCostType;
 };
 
 const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
   powerIndex,
+  powerName,
   powerCostType,
 }) => {
   const { t, locale } = useTranslation();
@@ -49,28 +60,38 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
   );
   const [selectedCost, setSelectedCost] = useState<number>(0);
 
+  const allOptions = useMemo(() => {
+    const specific: IModifierDefinition[] = (
+      POWER_SPECIFIC_MAP[powerName] ?? []
+    ).map((m) => ({ ...m, scope: "power" }));
+    return [...specific, ...GENERAL_MODIFIERS];
+  }, [powerName]);
+
   const attachedNames = new Set((currentModifiers ?? []).map((m) => m?.name));
 
   const formatCostLabel = (def: IModifierDefinition, cost?: number): string => {
     if (def.costMode === "per_rank_reduction") {
       return t.powers.perRankReductionTag;
     }
+    const suffix =
+      def.costMode === "per_rank_delta" ? t.powers.perRankSuffix : t.hpShort;
     const formatNum = (n: number) => `${n > 0 ? "+" : ""}${n}`;
     if (cost !== undefined) {
-      return `${formatNum(cost)} ${t.hpShort}`;
+      return `${formatNum(cost)} ${suffix}`;
     }
     if (def.costOptions.length === 1) {
-      return `${formatNum(def.costOptions[0])} ${t.hpShort}`;
+      return `${formatNum(def.costOptions[0])} ${suffix}`;
     }
     const first = def.costOptions[0];
     const last = def.costOptions[def.costOptions.length - 1];
-    return `${formatNum(first)}..${formatNum(last)} ${t.hpShort}`;
+    return `${formatNum(first)}..${formatNum(last)} ${suffix}`;
   };
 
   const isOptionDisabled = (option: IModifierDefinition): boolean => {
     if (attachedNames.has(option.name)) return true;
     if (
-      option.costMode === "per_rank_reduction" &&
+      (option.costMode === "per_rank_reduction" ||
+        option.costMode === "per_rank_delta") &&
       powerCostType === "flat"
     ) {
       return true;
@@ -81,7 +102,7 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
       return true;
     }
     for (const attached of currentModifiers ?? []) {
-      const def = ALL_MODIFIERS.find((d) => d.name === attached?.name);
+      const def = allOptions.find((d) => d.name === attached?.name);
       if (def?.conflictsWith?.includes(option.name)) {
         return true;
       }
@@ -109,9 +130,15 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
   return (
     <Box sx={{ mt: 2 }}>
       <Divider sx={{ mb: 1.5 }} />
-      <Typography variant="caption" color="text.secondary" fontWeight={600}>
-        {t.powers.prosAndConsLabel}
-      </Typography>
+      <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+        <Typography variant="caption" color="text.secondary" fontWeight={600}>
+          {t.powers.prosAndConsLabel}
+        </Typography>
+        <InfoTooltip
+          title={t.help.prosAndCons}
+          ariaLabel={t.powers.prosAndConsLabel}
+        />
+      </Stack>
 
       {fields.length > 0 && (
         <Stack
@@ -122,17 +149,21 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
         >
           {fields.map((field, modIdx) => {
             const mod = currentModifiers?.[modIdx] ?? field;
-            const def = ALL_MODIFIERS.find((d) => d.name === mod.name);
-            const loc = getLocalizedEntry(
-              "prosCons",
+            const def = allOptions.find((d) => d.name === mod.name);
+            const loc = getLocalizedModifier(
+              powerName,
               mod.name,
               def?.description ?? "",
               locale,
             );
+            const suffix =
+              mod.costMode === "per_rank_delta"
+                ? t.powers.perRankSuffix
+                : t.hpShort;
             const costText =
               mod.costMode === "per_rank_reduction"
                 ? t.powers.perRankReductionTag
-                : `${mod.cost > 0 ? "+" : ""}${mod.cost} ${t.hpShort}`;
+                : `${mod.cost > 0 ? "+" : ""}${mod.cost} ${suffix}`;
 
             return (
               <Tooltip key={field.id} title={loc.description} arrow>
@@ -157,18 +188,27 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
         <Autocomplete
           sx={{ flex: 1 }}
           size="small"
-          options={ALL_MODIFIERS}
+          options={allOptions}
           value={selectedDef}
           onChange={(_, value) => handleSelectModifier(value)}
+          groupBy={(option) =>
+            option.scope === "power"
+              ? t.powers.specificGroupLabel
+              : t.powers.generalGroupLabel
+          }
+          isOptionEqualToValue={(a, b) =>
+            a.name === b.name && a.scope === b.scope
+          }
           getOptionDisabled={isOptionDisabled}
           getOptionLabel={(option) => {
-            const loc = getLocalizedEntry(
-              "prosCons",
+            const loc = getLocalizedModifier(
+              powerName,
               option.name,
               option.description,
               locale,
             );
-            const tag = option.kind === "pro" ? t.powers.proTag : t.powers.conTag;
+            const tag =
+              option.kind === "pro" ? t.powers.proTag : t.powers.conTag;
             return `[${tag}] ${loc.name} (${formatCostLabel(option)})`;
           }}
           renderInput={(params) => (
@@ -177,7 +217,7 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
         />
 
         {selectedDef && selectedDef.costOptions.length > 1 && (
-          <FormControl size="small" sx={{ minWidth: 110 }}>
+          <FormControl size="small" sx={{ minWidth: 120 }}>
             <InputLabel>{t.powers.modifierCostLabel}</InputLabel>
             <Select
               value={selectedCost}
@@ -186,7 +226,7 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
             >
               {selectedDef.costOptions.map((opt) => (
                 <MenuItem key={opt} value={opt}>
-                  {`${opt > 0 ? "+" : ""}${opt} ${t.hpShort}`}
+                  {formatCostLabel(selectedDef, opt)}
                 </MenuItem>
               ))}
             </Select>
@@ -210,8 +250,8 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
           sx={{ display: "block", mt: 0.75 }}
         >
           {
-            getLocalizedEntry(
-              "prosCons",
+            getLocalizedModifier(
+              powerName,
               selectedDef.name,
               selectedDef.description,
               locale,

@@ -42,12 +42,12 @@ const FlawsStep: React.FC = () => {
   };
 
   return (
-    <Stack spacing={3}>
-      <Alert severity={atLimit ? "warning" : "info"}>
+    <Stack spacing={2.5}>
+      <Alert severity={atLimit ? "warning" : "info"} sx={{ py: 0.25 }}>
         {t.flaws.infoBanner(fields.length, MAX_STARTING_FLAWS)}
       </Alert>
 
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
         <Autocomplete
           sx={{ flex: 1 }}
           options={ALL_FLAWS}
@@ -83,7 +83,7 @@ const FlawsStep: React.FC = () => {
           {t.flaws.empty}
         </Typography>
       ) : (
-        <Stack spacing={2}>
+        <Stack spacing={2.25}>
           {fields.map((field, index) => {
             const current = flawsValues?.[index] ?? field;
             const loc = getLocalizedEntry(

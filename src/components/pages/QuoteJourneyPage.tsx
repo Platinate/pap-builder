@@ -35,12 +35,12 @@ export default function QuoteJourneyPage() {
 
   return (
     <FormProvider {...methods}>
-      <Grid container sx={{ minHeight: "100vh" }}>
+      <Grid container sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
         <Grid
           size={{ xs: 12, md: 6 }}
           sx={{
             overflowY: "auto",
-            p: 3,
+            p: 1.5,
           }}
         >
           <MultiStepForm />
@@ -53,8 +53,8 @@ export default function QuoteJourneyPage() {
             top: 0,
             height: { md: "100vh" },
             overflowY: "auto",
-            p: 3,
-            bgcolor: "grey.50",
+            p: 1.5,
+            bgcolor: "background.default",
             borderLeft: { md: 1 },
             borderColor: "divider",
           }}

@@ -30,7 +30,7 @@ const MotivationsStep: React.FC = () => {
   );
 
   return (
-    <Stack spacing={3}>
+    <Stack spacing={2.5}>
       <Controller
         name="motivation"
         control={control}

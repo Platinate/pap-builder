@@ -37,9 +37,9 @@ const GearsStep: React.FC = () => {
   };
 
   return (
-    <Stack spacing={3}>
-      <Stack spacing={2}>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+    <Stack spacing={2.5}>
+      <Stack spacing={2.25}>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
           <TextField
             label={t.gears.nameLabel}
             size="small"
@@ -82,7 +82,7 @@ const GearsStep: React.FC = () => {
           {t.gears.empty}
         </Typography>
       ) : (
-        <Stack spacing={2}>
+        <Stack spacing={2.25}>
           {fields.map((field, index) => (
             <Card key={field.id} variant="outlined">
               <CardContent>

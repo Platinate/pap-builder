@@ -38,8 +38,8 @@ const PerksStep: React.FC = () => {
   };
 
   return (
-    <Stack spacing={3}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+    <Stack spacing={2.5}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
         <Autocomplete
           sx={{ flex: 1 }}
           options={ALL_PERKS}
@@ -72,7 +72,7 @@ const PerksStep: React.FC = () => {
           {t.perks.empty}
         </Typography>
       ) : (
-        <Stack spacing={2}>
+        <Stack spacing={2.25}>
           {fields.map((field, index) => {
             const current = perksValues?.[index] ?? field;
             const loc = getLocalizedEntry(

@@ -11,9 +11,9 @@ const TalentStep: React.FC = () => {
   const limit = state.budget.limit;
 
   return (
-    <Grid container spacing={2.5}>
+    <Grid container rowSpacing={2.5} columnSpacing={1.5}>
       {TALENT_KEYS.map((key) => (
-        <Grid size={{ xs: 12, sm: 6 }} key={key}>
+        <Grid size={{ xs: 6, sm: 4 }} key={key}>
           <TraitNumberField
             name={key}
             label={t.talents[key]}

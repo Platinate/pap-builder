@@ -68,8 +68,8 @@ const PowersStep: React.FC = () => {
   };
 
   return (
-    <Stack spacing={3}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
+    <Stack spacing={2.5}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
         <Autocomplete
           sx={{ flex: 1 }}
           options={ALL_POWERS}
@@ -112,7 +112,15 @@ const PowersStep: React.FC = () => {
           locale,
         );
         return (
-          <Box sx={{ p: 1.5, bgcolor: "grey.100", borderRadius: 1 }}>
+          <Box
+            sx={{
+              p: 1.25,
+              bgcolor: "action.hover",
+              border: 1,
+              borderColor: "divider",
+              borderRadius: 1,
+            }}
+          >
             <Typography variant="subtitle2">{loc.name}</Typography>
             <Typography variant="body2" color="text.secondary">
               {loc.description}
@@ -126,7 +134,7 @@ const PowersStep: React.FC = () => {
           {t.powers.empty}
         </Typography>
       ) : (
-        <Stack spacing={2}>
+        <Stack spacing={2.25}>
           {fields.map((field, index) => {
             const currentPower = heroValues.powers?.[index] ?? field;
             const maxPurchased = getMaxPurchasedPowerRank(
@@ -252,6 +260,7 @@ const PowersStep: React.FC = () => {
 
                   <PowerModifiersEditor
                     powerIndex={index}
+                    powerName={currentPower.name ?? ""}
                     powerCostType={currentPower.costType}
                   />
                 </CardContent>

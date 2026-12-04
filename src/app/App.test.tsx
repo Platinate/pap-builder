@@ -23,6 +23,12 @@ test("renders PAP Character Builder with all 7 wizard steps and derived stats", 
   expect(screen.getByText("EDGE")).toBeInTheDocument();
   expect(screen.getByText("HEALTH")).toBeInTheDocument();
   expect(screen.getByText("RESOLVE")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "EDGE" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "HEALTH" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "RESOLVE" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("button", { name: "Power Level / Budget" }),
+  ).toBeInTheDocument();
 
   for (const step of [
     "Abilities",

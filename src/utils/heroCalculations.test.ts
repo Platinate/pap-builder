@@ -241,5 +241,29 @@ describe("heroCalculations", () => {
         ],
       }),
     ).toBe(1);
+
+    // Per-rank delta (power-specific): Elemental Control 6d (3/rank) + Matter Creation (+1/rank) = 24 HP
+    expect(
+      calculatePowerCost({
+        cost: 3,
+        costType: "per_rank",
+        rank: 6,
+        modifiers: [
+          { name: "Matter Creation", kind: "pro", cost: 1, costMode: "per_rank_delta" },
+        ],
+      }),
+    ).toBe(24);
+
+    // Per-rank delta (con): Elemental Control 6d (3/rank) + Only Control (-1/rank) = 12 HP
+    expect(
+      calculatePowerCost({
+        cost: 3,
+        costType: "per_rank",
+        rank: 6,
+        modifiers: [
+          { name: "Only Control", kind: "con", cost: -1, costMode: "per_rank_delta" },
+        ],
+      }),
+    ).toBe(12);
   });
 });

@@ -14,7 +14,7 @@ import { RadarChart } from "@mui/x-charts/RadarChart";
 import { useWatch } from "react-hook-form";
 import { ABILITY_KEYS, TALENT_KEYS } from "../../constants";
 import AppContext from "../../contexts/AppContext";
-import { getLocalizedName } from "../../i18n/localizeData";
+import { getLocalizedModifier, getLocalizedName } from "../../i18n/localizeData";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import {
@@ -22,6 +22,7 @@ import {
   calculatePowerCost,
   getEffectivePowerRank,
 } from "../../utils/heroCalculations";
+import InfoTooltip from "../atoms/InfoTooltip";
 
 export default function SummaryPanel() {
   const { state } = useContext(AppContext);
@@ -37,9 +38,9 @@ export default function SummaryPanel() {
 
   return (
     <Paper
-      elevation={0}
+      variant="outlined"
       sx={{
-        p: 3,
+        p: 2,
         minHeight: "100%",
       }}
     >
@@ -81,72 +82,98 @@ export default function SummaryPanel() {
         </Box>
       ) : null}
 
-      <Typography
-        variant="h6"
-        color={overBudget ? "error" : "text.primary"}
-        sx={{ mb: 2 }}
-      >
-        {t.heroPoints}: {derived.heroPointsSpent} / {state.budget.budget}{" "}
-        <Typography component="span" variant="body2" color="text.secondary">
-          (
-          {overBudget
-            ? `${Math.abs(derived.heroPointsRemaining)} ${t.over}`
-            : `${derived.heroPointsRemaining} ${t.left}`}
-          )
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1.5 }}>
+        <Typography variant="subtitle1" fontWeight={600} color={overBudget ? "error" : "text.primary"}>
+          {t.heroPoints}: {derived.heroPointsSpent} / {state.budget.budget}{" "}
+          <Typography component="span" variant="body2" color="text.secondary">
+            (
+            {overBudget
+              ? `${Math.abs(derived.heroPointsRemaining)} ${t.over}`
+              : `${derived.heroPointsRemaining} ${t.left}`}
+            )
+          </Typography>
         </Typography>
-      </Typography>
+        <InfoTooltip title={t.help.heroPoints} ariaLabel={t.heroPoints} />
+      </Stack>
 
       {/* Derived Characteristics */}
-      <Grid container spacing={2} sx={{ mb: 3 }}>
+      <Grid container spacing={1.25} sx={{ mb: 1.5 }}>
         <Grid size={4}>
-          <Card variant="outlined">
+          <Card variant="outlined" sx={{ bgcolor: "background.default" }}>
             <CardContent
               sx={{
                 textAlign: "center",
-                py: 1.5,
-                "&:last-child": { pb: 1.5 },
+                py: 1,
+                "&:last-child": { pb: 1 },
               }}
             >
-              <Typography variant="caption" color="text.secondary">
-                {t.derived.edge}
-              </Typography>
-              <Typography variant="h5" fontWeight={700}>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ justifyContent: "center", alignItems: "center" }}
+              >
+                <Typography variant="caption" color="text.secondary">
+                  {t.derived.edge}
+                </Typography>
+                <InfoTooltip title={t.help.edge} ariaLabel={t.derived.edge} />
+              </Stack>
+              <Typography variant="h6" fontWeight={700}>
                 {derived.edge}
               </Typography>
             </CardContent>
           </Card>
         </Grid>
         <Grid size={4}>
-          <Card variant="outlined">
+          <Card variant="outlined" sx={{ bgcolor: "background.default" }}>
             <CardContent
               sx={{
                 textAlign: "center",
-                py: 1.5,
-                "&:last-child": { pb: 1.5 },
+                py: 1,
+                "&:last-child": { pb: 1 },
               }}
             >
-              <Typography variant="caption" color="text.secondary">
-                {t.derived.health}
-              </Typography>
-              <Typography variant="h5" fontWeight={700}>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ justifyContent: "center", alignItems: "center" }}
+              >
+                <Typography variant="caption" color="text.secondary">
+                  {t.derived.health}
+                </Typography>
+                <InfoTooltip
+                  title={t.help.health}
+                  ariaLabel={t.derived.health}
+                />
+              </Stack>
+              <Typography variant="h6" fontWeight={700}>
                 {derived.health}
               </Typography>
             </CardContent>
           </Card>
         </Grid>
         <Grid size={4}>
-          <Card variant="outlined">
+          <Card variant="outlined" sx={{ bgcolor: "background.default" }}>
             <CardContent
               sx={{
                 textAlign: "center",
-                py: 1.5,
-                "&:last-child": { pb: 1.5 },
+                py: 1,
+                "&:last-child": { pb: 1 },
               }}
             >
-              <Typography variant="caption" color="text.secondary">
-                {t.derived.resolve}
-              </Typography>
-              <Typography variant="h5" fontWeight={700}>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ justifyContent: "center", alignItems: "center" }}
+              >
+                <Typography variant="caption" color="text.secondary">
+                  {t.derived.resolve}
+                </Typography>
+                <InfoTooltip
+                  title={t.help.resolve}
+                  ariaLabel={t.derived.resolve}
+                />
+              </Stack>
+              <Typography variant="h6" fontWeight={700}>
                 {derived.resolve}
               </Typography>
             </CardContent>
@@ -155,16 +182,17 @@ export default function SummaryPanel() {
       </Grid>
 
       {/* Radar Charts */}
-      <Grid container spacing={1} sx={{ mb: 2 }}>
+      <Grid container spacing={1} sx={{ mb: 1 }}>
         <Grid size={{ xs: 12, lg: 6 }}>
           <RadarChart
-            height={260}
+            height={215}
             shape="circular"
             series={[
               {
                 label: t.summary.abilitiesChart,
                 data: ABILITY_KEYS.map((key) => Number(values[key] ?? 0)),
                 fillArea: true,
+                color: "#60a5fa",
               },
             ]}
             radar={{
@@ -175,14 +203,14 @@ export default function SummaryPanel() {
         </Grid>
         <Grid size={{ xs: 12, lg: 6 }}>
           <RadarChart
-            height={260}
+            height={215}
             shape="circular"
             series={[
               {
                 label: t.summary.talentsChart,
                 data: TALENT_KEYS.map((key) => Number(values[key] ?? 0)),
                 fillArea: true,
-                color: "#19d251",
+                color: "#34d399",
               },
             ]}
             radar={{
@@ -193,9 +221,9 @@ export default function SummaryPanel() {
         </Grid>
       </Grid>
 
-      <Divider sx={{ my: 2 }} />
+      <Divider sx={{ my: 1.25 }} />
 
-      <Stack spacing={2}>
+      <Stack spacing={1.25}>
         <Box>
           <Typography variant="subtitle2" gutterBottom>
             {t.summary.powers} ({values.powers?.length ?? 0})
@@ -215,8 +243,9 @@ export default function SummaryPanel() {
                 const modSuffix =
                   power?.modifiers && power.modifiers.length > 0
                     ? ` [${power.modifiers
-                        .map((m) =>
-                          `${m.kind === "pro" ? "+" : "-"}${getLocalizedName("prosCons", m.name, locale)}`,
+                        .map(
+                          (m) =>
+                            `${m.kind === "pro" ? "+" : "-"}${getLocalizedModifier(power?.name ?? "", m.name, "", locale).name}`,
                         )
                         .join(", ")}]`
                     : "";

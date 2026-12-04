@@ -2,11 +2,13 @@ import powers from "./powers.json";
 import perks from "./perks.json";
 import flaws from "./flaws.json";
 import motivations from "./motivations.json";
+import powerSpecificProsCons from "./powerSpecificProsCons.json";
 import prosCons from "./prosCons.json";
 import powersFr from "./fr/powers.fr.json";
 import perksFr from "./fr/perks.fr.json";
 import flawsFr from "./fr/flaws.fr.json";
 import motivationsFr from "./fr/motivations.fr.json";
+import powerSpecificProsConsFr from "./fr/powerSpecificProsCons.fr.json";
 import prosConsFr from "./fr/prosCons.fr.json";
 import { ABILITY_KEYS } from "../constants";
 
@@ -84,5 +86,17 @@ describe("PPUE reference JSON datasets", () => {
     expectFullFrenchCoverage(flaws, flawsFr as TranslationMap);
     expectFullFrenchCoverage(motivations, motivationsFr as TranslationMap);
     expectFullFrenchCoverage(prosCons, prosConsFr as TranslationMap);
+
+    const powerNames = new Set(powers.map((p) => p.name));
+    const specificFrMap = powerSpecificProsConsFr as TranslationMap;
+    for (const [powerName, mods] of Object.entries(powerSpecificProsCons)) {
+      expect(powerNames.has(powerName)).toBe(true);
+      for (const mod of mods) {
+        const entry = specificFrMap[`${powerName}::${mod.name}`];
+        expect(entry).toBeDefined();
+        expect(entry.name.trim().length).toBeGreaterThan(0);
+        expect(entry.description.trim().length).toBeGreaterThan(0);
+      }
+    }
   });
 });

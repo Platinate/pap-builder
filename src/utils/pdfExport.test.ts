@@ -40,7 +40,7 @@ describe("pdfExport", () => {
           rank: 8,
           modifiers: [
             { name: "Subtle", kind: "pro", cost: 2, costMode: "flat" },
-            { name: "Item", kind: "con", cost: -1, costMode: "flat" },
+            { name: "Gliding", kind: "con", cost: -2, costMode: "flat" },
           ],
         },
       ],
@@ -89,7 +89,7 @@ describe("pdfExport", () => {
     expect(form.getTextField("Edge").getText()).toBe("11");
     expect(form.getTextField("Health").getText()).toBe("6");
     expect(form.getTextField("Power1").getText()).toBe(
-      "Vol 8d (+Subtil, -Objet)",
+      "Vol 8d (+Subtil, -Vol Plané)",
     );
     expect(form.getTextField("Source1").getText()).toBe("Super");
     expect(form.getTextField("Perk1").getText()).toBe("Contacts (Police)");

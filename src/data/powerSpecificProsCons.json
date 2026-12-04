@@ -1,0 +1,1049 @@
+{
+  "Alternate Form": [
+    {
+      "name": "Independent Forms",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "Each of your forms has a separate identity, memory, and personality, and your various forms may or may not get along very well."
+    }
+  ],
+  "Animal Control": [
+    {
+      "name": "Calling",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can call out to distant animals, which lets you use this Power on creatures within Extreme Range (basically as far as your call can be heard). Controlled animals race to your location, and the Power’s duration..."
+    },
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2,
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only control a specific category, group, or type of animal specified when you buy this Power. This is normally a −2 Con, but if the group of animals is very narrow or of limited utility (such as aquatic..."
+    }
+  ],
+  "Animal Empathy": [
+    {
+      "name": "Speech",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can communicate with animals.  GMs determine how intelligent mundane animals are in their games and how they react to this."
+    }
+  ],
+  "Animal Mimicry": [
+    {
+      "name": "Enhanced",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "Whenever you mimic an animal, you can use your Power rank in place of its highest ranked Trait.  You can do this for only one Trait per animal (pick one if several Traits have the same rank)."
+    },
+    {
+      "name": "Selection",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "You can mimic more than one animal at a time, using the best Traits from among all the animals you are mimicking, but this lowers your effective Power rank by 1d per extra animal being mimicked at the same time."
+    }
+  ],
+  "Armor": [
+    {
+      "name": "Activated",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power represents a defense you must activate, like a personal force shield or body coating. Although you can do this as a free action, the Power stops working if you are knocked out or otherwise rendered..."
+    },
+    {
+      "name": "Reactive",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "This Power represents something like bracers or a shield that you use to block or deflect incoming attacks. Accordingly, it’s considered an active defense."
+    }
+  ],
+  "Aura": [
+    {
+      "name": "Spines",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your body has a covering of quills or spines that inflict physical damage rather than energy damage. As a result, this Power provides no protection against physical attacks."
+    }
+  ],
+  "Blast": [
+    {
+      "name": "Block",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can use the Power as an active defense against ranged physical and energy attacks (but not against area attacks) by shooting them down.  If you forego your next action, this turns the attack into a blast duel, a..."
+    },
+    {
+      "name": "Melee",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can use the Power as an active defense against close combat attacks.  The Power may look different when used in this fashion."
+    },
+    {
+      "name": "Subdual",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "The Power inflicts subdual damage."
+    },
+    {
+      "name": "Weapons",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power represents mastery of a group of weapons as broad or narrow as you like — the level of specificity doesn’t matter.  You have to be armed with that type of weapon to use the Power."
+    }
+  ],
+  "Boost": [
+    {
+      "name": "Rage",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "The Power activates when you get really mad.  However, your Intellect and all your Talents drop to 1d as long as you remain angry enough to use this Power."
+    }
+  ],
+  "Buff": [
+    {
+      "name": "Greater",
+      "kind": "pro",
+      "costOptions": [
+        6
+      ],
+      "costMode": "flat",
+      "description": "You can increase the bonus provided by this Power by +1d per extra point of Resolve spent, up to a maximum of 3 points of Resolve for a"
+    }
+  ],
+  "Constructs": [
+    {
+      "name": "Devices",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "per_rank_delta",
+      "description": "You can create complex machines and intricate shapes that can imitate other Powers. This works like a broad version of Omni-Power."
+    }
+  ],
+  "Dazzle": [
+    {
+      "name": "Deafen",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "The Power leaves targets deafened rather than blinded after the stun effect wears off.  Although preferable to being blinded, deafened characters are disoriented and suffer a −1d penalty on all challenge rolls for..."
+    }
+  ],
+  "Deflection": [
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only deflect one specific type of object or energy (pick one)."
+    }
+  ],
+  "Detection": [
+    {
+      "name": "Long Range",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "The Power works at incredible and possibly interplanetary distances. In effect, it extends as far as the Heroes need, out to the very limits of Plot Device Range."
+    }
+  ],
+  "Dimensional Travel": [
+    {
+      "name": "Portal",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can create portals through which others can travel."
+    }
+  ],
+  "Dispel": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You can dispel Powers from more than one Source.  Every additional Source increases this Power’s cost by 1 Hero Point per 2 ranks."
+    }
+  ],
+  "Drain": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You can affect Traits from more than one Source.  Every additional Source increases this Power’s cost by 1 Hero Point per 2 ranks."
+    },
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2,
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only affect one type of Trait.  This is usually a −2 Con and means you can only affect Abilities, Talents, or Powers (pick one)."
+    }
+  ],
+  "Elemental Control": [
+    {
+      "name": "Matter Creation",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Matter created with this power is normally unstable, dissolving or dissipating by the end of the scene (as per Constructs).  However, you can create stable matter that will last as long as ordinary matter of its type..."
+    },
+    {
+      "name": "Only Control",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "You can control the element, but you can’t create it. Instead, you must rely on whatever is available within range."
+    }
+  ],
+  "Emotion Control": [
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You can only generate one emotion or mental state (pick one)."
+    },
+    {
+      "name": "Pheromones",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your Power is chemical in nature.  Characters use the greater of their Toughness or Willpower to resist it."
+    }
+  ],
+  "Energy Absorption": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can absorb one extra type of energy (other than kinetic energy) each time you select this Pro. This Pro cannot be used to add kinetic energy to this Power after the fact."
+    }
+  ],
+  "Ensnare": [
+    {
+      "name": "Line",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "This power involves some sort of line or tether that lets you pull an ensnared target to you as long as their weight rank doesn’t exceed your Ensnare rank. If your target weighs more than you can lift, however, you..."
+    },
+    {
+      "name": "Immobilize",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You only glue targets to one spot. Targets can’t move from their current location, but they remain free to take whatever other physical actions they wish."
+    }
+  ],
+  "Flight": [
+    {
+      "name": "Spaceflight",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can move faster than light in outer space, allowing you to cross interstellar distances, assuming you can survive out there."
+    },
+    {
+      "name": "Gliding",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You glide rather than fly, so you must descend at least one story (about 15 feet) per page unless you can catch a rising current of air."
+    },
+    {
+      "name": "Levitation",
+      "kind": "con",
+      "costOptions": [
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only move up and down or hover in place."
+    },
+    {
+      "name": "Slides",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You surf on slides of matter or energy that you create as you travel, so you have to stay within Distant Range of the ground, buildings, or other large solid objects."
+    },
+    {
+      "name": "Wings",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You need room to spread your wings, so you can’t fly in cramped spaces (including most indoor locations), thin atmospheres, or the vacuum of space."
+    }
+  ],
+  "Force Field": [
+    {
+      "name": "Inviolate",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Whenever you raise a force field, you can spend 1 Resolve to have the field repel not only direct attacks, but also all Power effects of equal or lesser rank. An inviolate force field can even be used as a passive..."
+    },
+    {
+      "name": "Permeable",
+      "kind": "pro",
+      "costOptions": [
+        6
+      ],
+      "costMode": "flat",
+      "description": "If you wish, you can allow attacks to pass unhindered through the force field in one direction, letting you and your allies attack normally while protected by the field. An inviolate force field (as described above)..."
+    },
+    {
+      "name": "Collapsible",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your force field collapses when struck by an attack whose rank exceeds your Power rank. Although the Power still acts as a passive defense against that attack, you will have to spend an action if you wish to..."
+    },
+    {
+      "name": "Ward",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "Your Power protects against mental attacks and effects rather than physical ones. This is the only kind of force field that can hold a character using Phasing (Intangible)."
+    }
+  ],
+  "Form (Energy Form)": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can turn into one additional type of energy for every 2 extra Hero Points."
+    }
+  ],
+  "Healing": [
+    {
+      "name": "Repair",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your touch repairs inanimate objects rather than heals living beings. It can heal damage inflicted on androids, cyborgs, machines, robots, vehicles, and most other technology."
+    }
+  ],
+  "Hyper Breath": [
+    {
+      "name": "Freezing",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "You can also use your breath to freeze targets, mimicking the effects of Blast (cold) or Ensnare, but only within Close Range."
+    }
+  ],
+  "Illusions": [
+    {
+      "name": "Mental",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "per_rank_delta",
+      "description": "You create illusions in the minds of living beings.  Observers who have a reason to believe your illusions aren’t real use Willpower rather than Perception when trying to see through them."
+    }
+  ],
+  "Immortality": [
+    {
+      "name": "Vulnerable",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "You can be killed, but it’s not an easy thing to do. Describe how."
+    }
+  ],
+  "Inanimate": [
+    {
+      "name": "Mindless",
+      "kind": "pro",
+      "costOptions": [
+        9
+      ],
+      "costMode": "flat",
+      "description": "You are also immune to mental attacks and Powers because you lack both mind and spirit, as in the case of a true robot or a magically animated skeleton or zombie."
+    }
+  ],
+  "Invisibility": [
+    {
+      "name": "Cloaking",
+      "kind": "pro",
+      "costOptions": [
+        3
+      ],
+      "costMode": "flat",
+      "description": "When you turn invisible, you also become undetectable to Radar and all Super Senses that involve vision. Additionally, you become undetectable to sensors and other equipment (magical, technological, or otherwise)..."
+    },
+    {
+      "name": "Jamming",
+      "kind": "con",
+      "costOptions": [
+        -3
+      ],
+      "costMode": "flat",
+      "description": "You can’t turn invisible, but you can render yourself undetectable to Radar and all Super Senses that involve vision. Additionally, you become undetectable to sensors and other equipment (magical, technological, or..."
+    }
+  ],
+  "Languages": [
+    {
+      "name": "Hyper Translation",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You are instantly fluent in any language you encounter. You can’t speak languages your vocal cords can’t mimic, or understand ones your senses can’t perceive."
+    },
+    {
+      "name": "Polyglot",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You have a natural talent for languages. You can master new languages in about a week or so and can normally learn enough to get by within a day or two."
+    }
+  ],
+  "Life Drain": [
+    {
+      "name": "Vampirism",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "Rather than merely draining life energy, the Power inflicts actual physical damage so targets resist this Power like they would any ordinary attack that inflicts physical damage (using Armor, half their Toughness, or..."
+    }
+  ],
+  "Lightning Reflexes": [
+    {
+      "name": "Fighting/Marksmanship",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power only applies when performing close combat attacks or ranged combat attacks, respectively, and you can only quick draw those types of weapons."
+    }
+  ],
+  "Luck": [
+    {
+      "name": "Control",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "Rather than just being lucky, this Power represents your ability to consciously alter probability fields.  This lets you use Luck on yourself and anyone you wish within Distant Range."
+    },
+    {
+      "name": "Unbelievable",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "You can also spend Luck dice to buy yourself lucky breaks, as described in Chapter 5.  Lucky breaks purchased with Luck dice are often more extreme, spectacular, and unlikely than those purchased with Resolve."
+    }
+  ],
+  "Machine Control": [
+    {
+      "name": "Interface",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You can only control computers. However, this also lets you control any machine or device controlled by a computer, which covers a lot of ground."
+    }
+  ],
+  "Martial Arts": [
+    {
+      "name": "Deflect",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "You can deflect ranged attacks. This lets you use Martial Arts as an active defense against ranged physical and energy attacks, but not against area attacks."
+    },
+    {
+      "name": "Deflect Missiles",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can deflect ranged attacks. This lets you use Martial Arts as an active defense against ranged physical attacks, but not against area attacks."
+    }
+  ],
+  "Mind Control": [
+    {
+      "name": "Hypnosis",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You need to have a calm, face-to- face conversation with anyone whose mind you want to control, making this ability useless in combat."
+    },
+    {
+      "name": "Pheromones",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your Power is chemical in nature.  Characters use the greater of their Toughness or Willpower to resist it."
+    }
+  ],
+  "Nullify": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You can affect Traits from more than one Source.  Every additional Source increases this Power’s cost by 1 Hero Point per rank."
+    }
+  ],
+  "Phasing": [
+    {
+      "name": "Intangible",
+      "kind": "pro",
+      "costOptions": [
+        3
+      ],
+      "costMode": "flat",
+      "description": "Normal force fields can’t hold you, but those with the Ward Con can, unless your Willpower exceeds their Power rank."
+    }
+  ],
+  "Possession": [
+    {
+      "name": "Meld",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "Your body melds into that of anyone you possess for the power’s duration."
+    }
+  ],
+  "Power Absorption": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You can absorb Traits from more than one Source.  Every additional Source increases this Power’s cost by 1 Hero Point per rank."
+    },
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2,
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only absorb one type of Trait.  This is usually a −2 Con and means you can only affect Abilities, Talents, or Powers (pick one)."
+    }
+  ],
+  "Power Mimicry": [
+    {
+      "name": "Also X",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "You can mimic Traits from more than one Source.  Every additional Source increases this Power’s cost by 1 Hero Point per rank."
+    },
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2,
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only absorb one type of Trait.  This is usually a −2 Con and means you can only affect Abilities, Talents, or Powers (pick one)."
+    }
+  ],
+  "Psi-Screen": [
+    {
+      "name": "Cloak Mind",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can hide your mental presence from telepaths. Anyone who wants to use Telepathy to detect you must make a successful Telepathy roll against your Psi-Screen rank."
+    }
+  ],
+  "Quick Change": [
+    {
+      "name": "Costume",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "You can only change into your costume or into what you were wearing (if anything) when you last changed into your costume."
+    }
+  ],
+  "Radar": [
+    {
+      "name": "Sonar",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power only works underwater."
+    },
+    {
+      "name": "Tremor Sense",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "Rather than using radar, you are sensitive to vibrations in the ground. You can only detect beings and objects that are in contact with the ground or causing the ground to vibrate, as might be the case with..."
+    }
+  ],
+  "Regeneration": [
+    {
+      "name": "Fast",
+      "kind": "pro",
+      "costOptions": [
+        6
+      ],
+      "costMode": "flat",
+      "description": "You heal 1 point of damage per minute instead of per hour."
+    },
+    {
+      "name": "Instant",
+      "kind": "pro",
+      "costOptions": [
+        18
+      ],
+      "costMode": "flat",
+      "description": "You heal 1 point of damage per page instead of per hour."
+    }
+  ],
+  "Running": [
+    {
+      "name": "Hover",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You hover up to 1 foot above the ground when using this Power. This allows you to ignore caltrops, pressure plates, squeaky floors, tripwires, uneven ground, and so on."
+    }
+  ],
+  "Star Gate": [
+    {
+      "name": "Portal",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can create portals through which others (including ships) can travel."
+    }
+  ],
+  "Stretching": [
+    {
+      "name": "Long Reach",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "You have long reach but can’t stretch your whole body."
+    }
+  ],
+  "Strike": [
+    {
+      "name": "Deflect",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "You can deflect ranged attacks. This lets you use Strike as an active defense against ranged physical and energy attacks, but not against area attacks."
+    },
+    {
+      "name": "Deflect Missiles",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can deflect ranged attacks. This lets you use Strike as an active defense against ranged physical attacks, but not against area attacks."
+    },
+    {
+      "name": "Reach/Throw",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "The Power can be used against opponents who aren’t adjacent to you, as long as they’re within Close Range. Either the Power has unusually long reach (Reach) or you can somehow throw whatever you use to attack enemies..."
+    },
+    {
+      "name": "Sweep",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "The Power can be used as an area attack that targets all characters in a 90-degree arc within 5 to 25 feet of you.  Like all area attacks, this targets both friend and foe within the area of effect."
+    },
+    {
+      "name": "Subdual",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power inflicts subdual damage."
+    },
+    {
+      "name": "Weapons",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power represents mastery of a group of weapons as broad or narrow as you like — the level of specificity doesn’t matter.  You must be armed with that type of weapon to use the Power."
+    }
+  ],
+  "Stun": [
+    {
+      "name": "EMP",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "The Power affects characters with the Inanimate Power from a Tech Source instead of living beings. It can also disable most devices with electronic components."
+    }
+  ],
+  "Summoning": [
+    {
+      "name": "Animals",
+      "kind": "pro",
+      "costOptions": [
+        1,
+        2
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Your Minions are animals, so they possess special abilities like enhanced senses and the ability to move faster than ordinary human beings.  Work with your GM to make up the specifics depending on the kind of animals..."
+    },
+    {
+      "name": "Automatons",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Your Minions have the Inanimate (Mindless) Power."
+    },
+    {
+      "name": "Duplicates",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Your Minions are duplicates of you.  Although they work like ordinary Minions and use their Threat for all attacks, defenses, and other challenge rolls, your duplicates share your unique abilities and can do things..."
+    },
+    {
+      "name": "Shooters",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Your Minions can also attack enemies within Distant Range."
+    },
+    {
+      "name": "Unique",
+      "kind": "pro",
+      "costOptions": [
+        1,
+        4
+      ],
+      "costMode": "per_rank_delta",
+      "description": "Your Minions have unique abilities that would be represented by Powers if they weren’t Minions, things like acute senses, flight, or the ability to walk through walls.  Work with your GM to describe what your Minions..."
+    }
+  ],
+  "Swimming": [
+    {
+      "name": "Lungs",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "You can’t breathe water, but you can hold your breath for a long time."
+    }
+  ],
+  "Swing Line": [
+    {
+      "name": "Natural",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You can’t create your own swing lines, so this Power only works in jungles and other environments that provide you with natural lines such as vines."
+    }
+  ],
+  "Telekinesis": [
+    {
+      "name": "Impel",
+      "kind": "con",
+      "costOptions": [
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can move objects in a straight line or hold them in place, but fine manipulation and subtle control is beyond you."
+    }
+  ],
+  "Telepathy": [
+    {
+      "name": "Alter Memories",
+      "kind": "pro",
+      "costOptions": [
+        6
+      ],
+      "costMode": "flat",
+      "description": "Whenever you roll 3 or more net successes while performing a mind probe, you can alter a subject’s memories however you wish. These alterations are temporary, lasting the rest of the scene, but if you spend 1..."
+    },
+    {
+      "name": "Cloak Others",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can cloak the mental presence of everyone within Close Range of you, making their minds undetectable to this Power (as described above)."
+    },
+    {
+      "name": "Dream Travel",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can enter, observe, and participate in the dreams of others. While in a dream, your physical Traits are replaced by the greater of your Willpower or Telepathy rank."
+    },
+    {
+      "name": "Mind Link",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can link a number of minds equal to your Power rank so that everyone can telepathically communicate with everyone else. Linked characters must remain within Extreme Range of you to access the mind link."
+    },
+    {
+      "name": "Empathy",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "Your telepathic abilities are limited to sensing, reading, and transmitting emotions and mental states, but stop short of concrete things like words and images."
+    }
+  ],
+  "Teleportation": [
+    {
+      "name": "Portal",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can create portals through which others can travel."
+    },
+    {
+      "name": "Medium",
+      "kind": "con",
+      "costOptions": [
+        -2
+      ],
+      "costMode": "flat",
+      "description": "You can only teleport along or through a medium such as along power lines, through shadows, or into and out of reflective surfaces."
+    }
+  ],
+  "Time Travel": [
+    {
+      "name": "Portal",
+      "kind": "pro",
+      "costOptions": [
+        2
+      ],
+      "costMode": "flat",
+      "description": "You can create portals through which others can travel."
+    }
+  ],
+  "Total Recall": [
+    {
+      "name": "Playback",
+      "kind": "pro",
+      "costOptions": [
+        1
+      ],
+      "costMode": "flat",
+      "description": "Typically found among cyborgs and robots, your memories can be transferred, stored, copied, and displayed for others."
+    }
+  ],
+  "Tracer": [
+    {
+      "name": "Tracking",
+      "kind": "pro",
+      "costOptions": [
+        3
+      ],
+      "costMode": "flat",
+      "description": "If you have an object that recently belonged to a subject or you visit a location the subject visited within the last day or so, you can track them as if they’d been tagged."
+    }
+  ],
+  "Transformation (Animal Forms)": [
+    {
+      "name": "Enhanced",
+      "kind": "pro",
+      "costOptions": [
+        4
+      ],
+      "costMode": "flat",
+      "description": "Whenever you turn into an animal, you can use your Power rank in place of its highest ranked Trait.  You can do this for only one Trait per animal (pick one if several Traits have the same rank)."
+    },
+    {
+      "name": "Only X",
+      "kind": "con",
+      "costOptions": [
+        -2,
+        -4
+      ],
+      "costMode": "flat",
+      "description": "You can only turn into a specific category, group, or type of animal specified when you buy this Power. This is normally a −2 Con, but if you can only turn into a single animal or an extremely limited group of..."
+    }
+  ],
+  "Two-Fisted": [
+    {
+      "name": "Fighting/Marksmanship",
+      "kind": "con",
+      "costOptions": [
+        -1
+      ],
+      "costMode": "flat",
+      "description": "This Power only applies in close combat and the bonus to mundane weapons applies only to melee weapons (Fighting), or it only applies in ranged combat and the bonus to mundane weapons applies only to ranged weapons..."
+    }
+  ]
+}

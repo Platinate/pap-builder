@@ -9,7 +9,7 @@ const FinalizationStep: React.FC = () => {
   const { t } = useTranslation();
 
   return (
-    <Grid container spacing={2.5}>
+    <Grid container rowSpacing={2.5} columnSpacing={1.5}>
       <Grid size={{ xs: 12, sm: 6 }}>
         <Controller
           name="alias"

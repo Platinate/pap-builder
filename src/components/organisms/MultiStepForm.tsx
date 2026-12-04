@@ -16,6 +16,7 @@ import AppContext from "../../contexts/AppContext";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import { downloadHeroSheetPdf } from "../../utils/pdfExport";
+import InfoTooltip from "../atoms/InfoTooltip";
 import LanguageSwitcher from "../atoms/LanguageSwitcher";
 import AbilityStep from "../molecules/AbilityStep";
 import BudgetSelector from "../molecules/BudgetSelector";
@@ -97,17 +98,17 @@ export default function MultiStepForm() {
 
   return (
     <Paper
-      elevation={0}
+      variant="outlined"
       sx={{
         height: "100%",
-        p: 3,
+        p: 2,
         display: "flex",
         flexDirection: "column",
       }}
     >
       <Stack
         direction="row"
-        sx={{ justifyContent: "space-between", alignItems: "center", mb: 2 }}
+        sx={{ justifyContent: "space-between", alignItems: "center", mb: 2.5 }}
       >
         <Typography variant="h5" fontWeight={700}>
           {t.appTitle}
@@ -121,20 +122,26 @@ export default function MultiStepForm() {
         nonLinear
         activeStep={activeStep}
         alternativeLabel
-        sx={{ mb: 4 }}
+        sx={{ mb: 3 }}
       >
         {WIZARD_STEP_KEYS.map((stepKey, index) => (
           <Step key={stepKey}>
-            <StepButton onClick={() => setActiveStep(index)}>
+            <StepButton onClick={() => setActiveStep(index)} sx={{ py: 0.5 }}>
               {t.steps[stepKey]}
             </StepButton>
           </Step>
         ))}
       </Stepper>
 
-      <Typography variant="h6" sx={{ mb: 2 }}>
-        {t.steps[WIZARD_STEP_KEYS[activeStep]]}
-      </Typography>
+      <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 2.5 }}>
+        <Typography variant="h6">
+          {t.steps[WIZARD_STEP_KEYS[activeStep]]}
+        </Typography>
+        <InfoTooltip
+          title={t.help.steps[WIZARD_STEP_KEYS[activeStep]]}
+          ariaLabel={t.steps[WIZARD_STEP_KEYS[activeStep]]}
+        />
+      </Stack>
 
       <Box sx={{ flex: 1 }}>{renderStep()}</Box>
 
@@ -142,7 +149,7 @@ export default function MultiStepForm() {
         <Alert
           severity="error"
           onClose={() => setExportError(null)}
-          sx={{ mt: 2 }}
+          sx={{ mt: 1.5 }}
         >
           {exportError}
         </Alert>
@@ -150,7 +157,10 @@ export default function MultiStepForm() {
 
       <Box
         sx={{
-          mt: 4,
+          mt: 3,
+          pt: 1.5,
+          borderTop: 1,
+          borderColor: "divider",
           display: "flex",
           justifyContent: "space-between",
         }}

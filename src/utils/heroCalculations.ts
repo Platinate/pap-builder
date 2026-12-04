@@ -86,7 +86,7 @@ export function calculatePowerCost(power: Partial<IPower>): number {
   const modifiers = power.modifiers ?? [];
 
   const flatModTotal = modifiers
-    .filter((mod) => mod.costMode !== "per_rank_reduction")
+    .filter((mod) => mod.costMode === "flat" || !mod.costMode)
     .reduce((sum, mod) => sum + Number(mod.cost ?? 0), 0);
 
   if (power.costType === "flat") {
@@ -102,6 +102,13 @@ export function calculatePowerCost(power: Partial<IPower>): number {
   }
 
   let effectiveCostPerRank = baseCost;
+  for (const mod of modifiers) {
+    if (mod.costMode === "per_rank_delta") {
+      effectiveCostPerRank += Number(mod.cost ?? 0);
+    }
+  }
+  effectiveCostPerRank = Math.max(0.5, effectiveCostPerRank);
+
   const perRankReductions = modifiers.filter(
     (mod) => mod.costMode === "per_rank_reduction",
   ).length;

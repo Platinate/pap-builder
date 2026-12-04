@@ -1,6 +1,6 @@
 import { PDFDocument } from "pdf-lib";
 import { BudgetType } from "../constants";
-import { getLocalizedName } from "../i18n/localizeData";
+import { getLocalizedModifier, getLocalizedName } from "../i18n/localizeData";
 import { Locale, translations } from "../i18n/translations";
 import IHero from "../models/hero";
 import {
@@ -98,7 +98,7 @@ export async function fillHeroSheetPdf(
         ? ` (${power.modifiers
             .map(
               (m) =>
-                `${m.kind === "pro" ? "+" : "-"}${getLocalizedName("prosCons", m.name, locale)}`,
+                `${m.kind === "pro" ? "+" : "-"}${getLocalizedModifier(power.name, m.name, "", locale).name}`,
             )
             .join(", ")})`
         : "";
