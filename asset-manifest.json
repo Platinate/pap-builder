@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/pap-builder/static/css/main.f855e6bc.css",
+    "main.js": "/pap-builder/static/js/main.1a8cbead.js",
+    "static/js/453.fbc2fd54.chunk.js": "/pap-builder/static/js/453.fbc2fd54.chunk.js",
+    "index.html": "/pap-builder/index.html",
+    "main.f855e6bc.css.map": "/pap-builder/static/css/main.f855e6bc.css.map",
+    "main.1a8cbead.js.map": "/pap-builder/static/js/main.1a8cbead.js.map",
+    "453.fbc2fd54.chunk.js.map": "/pap-builder/static/js/453.fbc2fd54.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f855e6bc.css",
+    "static/js/main.1a8cbead.js"
+  ]
+}
