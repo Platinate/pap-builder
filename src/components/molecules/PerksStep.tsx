@@ -4,7 +4,7 @@ import {
   Button,
   Card,
   CardContent,
-  Chip,
+  Grid,
   Stack,
   TextField,
   Typography,
@@ -15,6 +15,7 @@ import { getLocalizedEntry } from "../../i18n/localizeData";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import { IPerkDefinition } from "../../models/perk";
+import { MONO_FONT, STITCH_TOKENS } from "../../theme";
 
 const ALL_PERKS = perksData as IPerkDefinition[];
 
@@ -38,8 +39,8 @@ const PerksStep: React.FC = () => {
   };
 
   return (
-    <Stack spacing={2.5}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+    <Stack spacing={2}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25}>
         <Autocomplete
           sx={{ flex: 1 }}
           options={ALL_PERKS}
@@ -59,11 +60,12 @@ const PerksStep: React.FC = () => {
           )}
         />
         <Button
-          variant="contained"
+          variant="outlined"
           onClick={handleAddPerk}
           disabled={!selectedPerk}
+          sx={{ px: 2, flexShrink: 0 }}
         >
-          {t.perks.addButton}
+          + {t.perks.addButton}
         </Button>
       </Stack>
 
@@ -72,7 +74,7 @@ const PerksStep: React.FC = () => {
           {t.perks.empty}
         </Typography>
       ) : (
-        <Stack spacing={2.25}>
+        <Grid container spacing={1.25}>
           {fields.map((field, index) => {
             const current = perksValues?.[index] ?? field;
             const loc = getLocalizedEntry(
@@ -82,84 +84,100 @@ const PerksStep: React.FC = () => {
               locale,
             );
             return (
-              <Card key={field.id} variant="outlined">
-                <CardContent>
-                  <Stack
-                    direction="row"
-                    sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}
+              <Grid size={{ xs: 12, sm: 6 }} key={field.id}>
+                <Card variant="outlined" sx={{ height: "100%" }}>
+                  <CardContent
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 1,
+                      height: "100%",
+                    }}
                   >
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-                      <Typography variant="subtitle1" fontWeight={600}>
+                    <Stack
+                      direction="row"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 1,
+                      }}
+                    >
+                      <Typography variant="subtitle2" fontWeight={600}>
                         {loc.name}
                       </Typography>
-                      <Chip
-                        size="small"
-                        label={`${current.cost} ${t.hpShort}`}
-                        color="primary"
-                        variant="outlined"
-                      />
+                      <Stack direction="row" spacing={1} sx={{ alignItems: "center", flexShrink: 0 }}>
+                        <Typography
+                          component="span"
+                          sx={{
+                            fontFamily: MONO_FONT,
+                            fontSize: "0.75rem",
+                            fontWeight: 600,
+                            fontVariantNumeric: "tabular-nums",
+                            color: STITCH_TOKENS.secondary,
+                          }}
+                        >
+                          {current.cost} {t.hpShort}
+                        </Typography>
+                        <Button
+                          size="small"
+                          color="error"
+                          onClick={() => remove(index)}
+                          sx={{ minWidth: "auto", px: 0.5, py: 0 }}
+                        >
+                          {t.remove}
+                        </Button>
+                      </Stack>
                     </Stack>
-                    <Button
-                      size="small"
-                      color="error"
-                      onClick={() => remove(index)}
-                    >
-                      {t.remove}
-                    </Button>
-                  </Stack>
 
-                  <Typography
-                    variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
-                  >
-                    {loc.description}
-                  </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                      {loc.description}
+                    </Typography>
 
-                  <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
-                    {current.variableCost && (
+                    <Stack direction="row" spacing={1} sx={{ mt: "auto", pt: 0.5 }}>
+                      {current.variableCost && (
+                        <Controller
+                          name={`perks.${index}.cost`}
+                          control={control}
+                          render={({ field: costField }) => (
+                            <TextField
+                              {...costField}
+                              value={costField.value ?? 1}
+                              type="number"
+                              size="small"
+                              label={t.perks.hpSpentLabel}
+                              sx={{ width: 110 }}
+                              slotProps={{ htmlInput: { min: 1 } }}
+                              onChange={(e) => {
+                                const parsed = parseInt(e.target.value, 10);
+                                costField.onChange(
+                                  Number.isNaN(parsed) ? 1 : Math.max(1, parsed),
+                                );
+                              }}
+                            />
+                          )}
+                        />
+                      )}
+
                       <Controller
-                        name={`perks.${index}.cost`}
+                        name={`perks.${index}.notes`}
                         control={control}
-                        render={({ field: costField }) => (
+                        render={({ field: notesField }) => (
                           <TextField
-                            {...costField}
-                            value={costField.value ?? 1}
-                            type="number"
+                            {...notesField}
+                            value={notesField.value ?? ""}
                             size="small"
-                            label={t.perks.hpSpentLabel}
-                            sx={{ width: 170 }}
-                            slotProps={{ htmlInput: { min: 1 } }}
-                            onChange={(e) => {
-                              const parsed = parseInt(e.target.value, 10);
-                              costField.onChange(
-                                Number.isNaN(parsed) ? 1 : Math.max(1, parsed),
-                              );
-                            }}
+                            label={t.perks.notesLabel}
+                            fullWidth
                           />
                         )}
                       />
-                    )}
-
-                    <Controller
-                      name={`perks.${index}.notes`}
-                      control={control}
-                      render={({ field: notesField }) => (
-                        <TextField
-                          {...notesField}
-                          value={notesField.value ?? ""}
-                          size="small"
-                          label={t.perks.notesLabel}
-                          fullWidth
-                        />
-                      )}
-                    />
-                  </Stack>
-                </CardContent>
-              </Card>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              </Grid>
             );
           })}
-        </Stack>
+        </Grid>
       )}
     </Stack>
   );

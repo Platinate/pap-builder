@@ -22,6 +22,7 @@ import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import { IModifierDefinition } from "../../models/modifier";
 import { PowerCostType } from "../../models/power";
+import { STITCH_TOKENS } from "../../theme";
 import InfoTooltip from "../atoms/InfoTooltip";
 
 const GENERAL_MODIFIERS: IModifierDefinition[] = (
@@ -173,6 +174,7 @@ const PowerModifiersEditor: React.FC<PowerModifiersEditorProps> = ({
                   variant="outlined"
                   label={`${loc.name} (${costText})`}
                   onDelete={() => remove(modIdx)}
+                  sx={{ bgcolor: STITCH_TOKENS.surfaceHigh }}
                 />
               </Tooltip>
             );

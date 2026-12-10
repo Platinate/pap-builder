@@ -5,10 +5,13 @@ export type Locale = "en" | "fr";
 
 export interface TranslationDictionary {
   appTitle: string;
+  appSubtitle: string;
   heroSummary: string;
   powerLevelLabel: string;
   heroPoints: string;
   hpShort: string;
+  spent: (amount: number) => string;
+  stepCounter: (current: number, total: number) => string;
   cap: string;
   left: string;
   over: string;
@@ -132,11 +135,14 @@ export interface TranslationDictionary {
 
 export const translations: Record<Locale, TranslationDictionary> = {
   en: {
-    appTitle: "Prowlers & Paragons: Ultimate Edition - Character Builder",
+    appTitle: "Prowlers & Paragons",
+    appSubtitle: "Ultimate Edition · Character Builder",
     heroSummary: "Hero Summary",
     powerLevelLabel: "Power Level / Budget",
     heroPoints: "Hero Points",
     hpShort: "HP",
+    spent: (amount) => `Spent: ${amount} HP`,
+    stepCounter: (current, total) => `Step ${current} of ${total}`,
     cap: "Cap",
     left: "left",
     over: "over",
@@ -310,11 +316,14 @@ export const translations: Record<Locale, TranslationDictionary> = {
     },
   },
   fr: {
-    appTitle: "Créateur de Personnage - Prowlers & Paragons: Ultimate Edition",
+    appTitle: "Prowlers & Paragons",
+    appSubtitle: "Ultimate Edition · Créateur de Personnage",
     heroSummary: "Fiche de Héros",
     powerLevelLabel: "Niveau de puissance / Budget",
     heroPoints: "Points de Héros",
     hpShort: "PH",
+    spent: (amount) => `Dépensé : ${amount} PH`,
+    stepCounter: (current, total) => `Étape ${current} sur ${total}`,
     cap: "Limite",
     left: "restants",
     over: "en excès",

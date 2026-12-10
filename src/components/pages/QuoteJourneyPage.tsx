@@ -1,5 +1,5 @@
 import React, { useContext, useEffect } from "react";
-import { Grid } from "@mui/material";
+import { Box, Grid } from "@mui/material";
 import { FormProvider, useForm, useWatch } from "react-hook-form";
 import AppContext from "../../contexts/AppContext";
 import IHero, { DEFAULT_HERO } from "../../models/hero";
@@ -35,33 +35,40 @@ export default function QuoteJourneyPage() {
 
   return (
     <FormProvider {...methods}>
-      <Grid container sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
+      <Box
+        sx={{
+          minHeight: "100vh",
+          bgcolor: "background.default",
+          px: { xs: 1.5, lg: 2.5 },
+          py: { xs: 1.5, lg: 2.5 },
+        }}
+      >
         <Grid
-          size={{ xs: 12, md: 6 }}
+          container
+          spacing={2}
           sx={{
-            overflowY: "auto",
-            p: 1.5,
+            maxWidth: 1440,
+            mx: "auto",
+            alignItems: "flex-start",
           }}
         >
-          <MultiStepForm />
-        </Grid>
+          <Grid size={{ xs: 12, lg: 6 }}>
+            <MultiStepForm />
+          </Grid>
 
-        <Grid
-          size={{ xs: 12, md: 6 }}
-          sx={{
-            position: { md: "sticky" },
-            top: 0,
-            height: { md: "100vh" },
-            overflowY: "auto",
-            p: 1.5,
-            bgcolor: "background.default",
-            borderLeft: { md: 1 },
-            borderColor: "divider",
-          }}
-        >
-          <SummaryPanel />
+          <Grid
+            size={{ xs: 12, lg: 6 }}
+            sx={{
+              position: { lg: "sticky" },
+              top: { lg: 20 },
+              maxHeight: { lg: "calc(100vh - 40px)" },
+              overflowY: { lg: "auto" },
+            }}
+          >
+            <SummaryPanel />
+          </Grid>
         </Grid>
-      </Grid>
+      </Box>
     </FormProvider>
   );
 }

@@ -3,17 +3,18 @@ import {
   Alert,
   Box,
   FormControl,
-  InputLabel,
   MenuItem,
   Select,
   SelectChangeEvent,
   Stack,
+  Typography,
 } from "@mui/material";
 import { useFormContext } from "react-hook-form";
 import { ABILITY_KEYS, BUDGETS, TALENT_KEYS } from "../../constants";
 import AppContext from "../../contexts/AppContext";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
+import { STITCH_TOKENS } from "../../theme";
 import { clampHeroTraitsToLimit } from "../../utils/heroCalculations";
 import InfoTooltip from "../atoms/InfoTooltip";
 
@@ -66,29 +67,53 @@ const BudgetSelector: React.FC = () => {
   };
 
   return (
-    <Box sx={{ mb: 2.5 }}>
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-        <FormControl fullWidth size="small">
-          <InputLabel id="power-level-select-label">
-            {t.powerLevelLabel}
-          </InputLabel>
-          <Select
-            labelId="power-level-select-label"
-            id="power-level-select"
-            value={state.budget.name}
-            label={t.powerLevelLabel}
-            onChange={handleBudgetChange}
-          >
-            {BUDGETS.map((tier) => (
-              <MenuItem key={tier.name} value={tier.name}>
-                {t.budgets[tier.name] ?? tier.name} — {tier.budget}{" "}
-                {t.heroPoints} ({t.cap}: {tier.limit}d)
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <InfoTooltip title={t.help.budget} ariaLabel={t.powerLevelLabel} />
-      </Stack>
+    <Box sx={{ mb: 2 }}>
+      <Box
+        sx={{
+          p: 1.5,
+          borderRadius: "12px",
+          bgcolor: STITCH_TOKENS.surfaceContainer,
+          border: `1px solid ${STITCH_TOKENS.outlineVariant}`,
+        }}
+      >
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-end" }}>
+          <FormControl fullWidth size="small">
+            <Typography
+              component="label"
+              htmlFor="power-level-select"
+              id="power-level-select-label"
+              sx={{
+                fontSize: "0.6875rem",
+                fontWeight: 600,
+                textTransform: "uppercase",
+                letterSpacing: "0.06em",
+                color: STITCH_TOKENS.onSurfaceVariant,
+                mb: 0.75,
+              }}
+            >
+              {t.powerLevelLabel}
+            </Typography>
+            <Select
+              labelId="power-level-select-label"
+              id="power-level-select"
+              value={state.budget.name}
+              onChange={handleBudgetChange}
+            >
+              {BUDGETS.map((tier) => (
+                <MenuItem key={tier.name} value={tier.name}>
+                  {t.budgets[tier.name] ?? tier.name} — {tier.budget}{" "}
+                  {t.heroPoints} ({t.cap}: {tier.limit}d)
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+          <InfoTooltip
+            title={t.help.budget}
+            ariaLabel={t.powerLevelLabel}
+            size="md"
+          />
+        </Stack>
+      </Box>
 
       {trimmedNotice && trimmedNotice.length > 0 && (
         <Alert

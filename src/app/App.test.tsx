@@ -18,7 +18,10 @@ test("renders PAP Character Builder with all 7 wizard steps and derived stats", 
     </AppContextProvider>,
   );
 
-  expect(screen.getByText(/PAP Character Builder/i)).toBeInTheDocument();
+  expect(screen.getByText(/Prowlers & Paragons/i)).toBeInTheDocument();
+  expect(
+    screen.getByText(/Ultimate Edition · Character Builder/i),
+  ).toBeInTheDocument();
   expect(screen.getByText(/Hero Summary/i)).toBeInTheDocument();
   expect(screen.getByText("EDGE")).toBeInTheDocument();
   expect(screen.getByText("HEALTH")).toBeInTheDocument();
@@ -55,7 +58,10 @@ test("switches UI language between English and French", () => {
 
   fireEvent.click(screen.getByRole("button", { name: "Français" }));
 
-  expect(screen.getByText(/Créateur de Personnage PAP/i)).toBeInTheDocument();
+  expect(screen.getByText(/Prowlers & Paragons/i)).toBeInTheDocument();
+  expect(
+    screen.getByText(/Ultimate Edition · Créateur de Personnage/i),
+  ).toBeInTheDocument();
   expect(screen.getByText(/Fiche de Héros/i)).toBeInTheDocument();
   expect(screen.getByText("INITIATIVE")).toBeInTheDocument();
   expect(screen.getByText("SANTÉ")).toBeInTheDocument();

@@ -22,6 +22,7 @@ import { getLocalizedEntry } from "../../i18n/localizeData";
 import { useTranslation } from "../../i18n/useTranslation";
 import IHero from "../../models/hero";
 import { IPowerDefinition, PowerSource } from "../../models/power";
+import { MONO_FONT, STITCH_TOKENS } from "../../theme";
 import {
   calculatePowerCost,
   clampRank,
@@ -97,10 +98,12 @@ const PowersStep: React.FC = () => {
         />
         <Button
           variant="contained"
+          color="secondary"
           onClick={handleAddPower}
           disabled={!selectedPower}
+          sx={{ px: 2, flexShrink: 0 }}
         >
-          {t.powers.addButton}
+          + {t.powers.addButton}
         </Button>
       </Stack>
 
@@ -168,8 +171,13 @@ const PowersStep: React.FC = () => {
                       <Chip
                         size="small"
                         label={`${hpCost} ${t.hpShort}`}
-                        color="primary"
-                        variant="outlined"
+                        sx={{
+                          bgcolor: STITCH_TOKENS.surfaceHigh,
+                          color: STITCH_TOKENS.primary,
+                          fontFamily: MONO_FONT,
+                          fontWeight: 600,
+                          fontVariantNumeric: "tabular-nums",
+                        }}
                       />
                       {currentPower.baseRank && (
                         <Chip
