@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/pap-builder/static/css/main.03901129.css",
-    "main.js": "/pap-builder/static/js/main.db7d8786.js",
+    "main.css": "/pap-builder/static/css/main.6625bb2f.css",
+    "main.js": "/pap-builder/static/js/main.3054e6fc.js",
     "static/js/453.fbc2fd54.chunk.js": "/pap-builder/static/js/453.fbc2fd54.chunk.js",
     "static/media/Prowlers_&_Paragons_Ultimate_Edition_Hero_Sheet_FR.pdf": "/pap-builder/static/media/Prowlers_&_Paragons_Ultimate_Edition_Hero_Sheet_FR.cbeec2537a59f234311d.pdf",
     "index.html": "/pap-builder/index.html",
-    "main.03901129.css.map": "/pap-builder/static/css/main.03901129.css.map",
-    "main.db7d8786.js.map": "/pap-builder/static/js/main.db7d8786.js.map",
+    "main.6625bb2f.css.map": "/pap-builder/static/css/main.6625bb2f.css.map",
+    "main.3054e6fc.js.map": "/pap-builder/static/js/main.3054e6fc.js.map",
     "453.fbc2fd54.chunk.js.map": "/pap-builder/static/js/453.fbc2fd54.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.03901129.css",
-    "static/js/main.db7d8786.js"
+    "static/css/main.6625bb2f.css",
+    "static/js/main.3054e6fc.js"
   ]
 }
