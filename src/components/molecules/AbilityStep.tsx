@@ -19,7 +19,7 @@ const AbilityStep: React.FC = () => {
             label={t.abilities[key]}
             limit={limit}
             variant="card"
-            costMultiplier={2}
+            costMultiplier={1}
           />
         </Grid>
       ))}

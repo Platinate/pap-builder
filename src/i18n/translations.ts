@@ -8,6 +8,8 @@ export interface TranslationDictionary {
   appSubtitle: string;
   heroSummary: string;
   powerLevelLabel: string;
+  randomizeButton: string;
+  randomizeTooltip: string;
   heroPoints: string;
   hpShort: string;
   spent: (amount: number) => string;
@@ -139,6 +141,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
     appSubtitle: "Ultimate Edition · Character Builder",
     heroSummary: "Hero Summary",
     powerLevelLabel: "Power Level / Budget",
+    randomizeButton: "Randomize",
+    randomizeTooltip: "Fill all steps with a random hero fitting the current budget",
     heroPoints: "Hero Points",
     hpShort: "HP",
     spent: (amount) => `Spent: ${amount} HP`,
@@ -320,6 +324,8 @@ export const translations: Record<Locale, TranslationDictionary> = {
     appSubtitle: "Ultimate Edition · Créateur de Personnage",
     heroSummary: "Fiche de Héros",
     powerLevelLabel: "Niveau de puissance / Budget",
+    randomizeButton: "Aléatoire",
+    randomizeTooltip: "Remplir toutes les étapes avec un héros aléatoire respectant le budget actuel",
     heroPoints: "Points de Héros",
     hpShort: "PH",
     spent: (amount) => `Dépensé : ${amount} PH`,

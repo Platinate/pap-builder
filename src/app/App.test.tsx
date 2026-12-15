@@ -70,3 +70,18 @@ test("switches UI language between English and French", () => {
   expect(screen.getByRole("tab", { name: /Équipement/i })).toBeInTheDocument();
   expect(screen.getByRole("tab", { name: /Finalisation/i })).toBeInTheDocument();
 });
+
+test("fills all steps with a budget-compliant random hero when clicking Randomize", () => {
+  render(
+    <AppContextProvider>
+      <App />
+    </AppContextProvider>,
+  );
+
+  fireEvent.click(screen.getByRole("button", { name: /Randomize/i }));
+
+  // Default tier is Street Level (75 HP, cap 8d): spent should be > 0 and never over budget
+  expect(screen.queryByText(/over\)/i)).not.toBeInTheDocument();
+  expect(screen.getByText(/left\)/i)).toBeInTheDocument();
+  expect(screen.queryByText(/Not selected/i)).not.toBeInTheDocument();
+});

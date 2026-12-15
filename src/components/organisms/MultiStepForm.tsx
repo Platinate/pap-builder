@@ -56,7 +56,7 @@ export default function MultiStepForm() {
     switch (activeStepKey) {
       case "abilities":
         return ABILITY_KEYS.reduce(
-          (sum, key) => sum + Number(watchedHero[key] ?? 0) * 2,
+          (sum, key) => sum + Number(watchedHero[key] ?? 0),
           0,
         );
       case "talents":
